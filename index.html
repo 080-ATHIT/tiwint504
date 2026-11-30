@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INT504 Exam Prep — สรุปทฤษฎี + คู่มือแล็บ + ควิซ (itb-csv)</title>
+<style>
+  :root {
+    --bg: #f6f8fc;
+    --surface: #ffffff;
+    --surface-2: #f0f4fa;
+    --border: #dde4ef;
+    --text: #162338;
+    --muted: #52627a;
+    --accent: #2563eb;
+    --accent-soft: #e8f0fe;
+    --warn: #b45309;
+    --warn-bg: #fef3c7;
+    --ok: #15803d;
+    --ok-bg: #dcfce7;
+    --err: #b91c1c;
+    --err-bg: #fee2e2;
+    --purple: #6d28d9;
+    --purple-bg: #ede9fe;
+    --code-bg: #0f172a;
+    --code-text: #e2e8f0;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  [data-theme="dark"] {
+    --bg: #0b1120;
+    --surface: #111a2e;
+    --surface-2: #17233b;
+    --border: #233354;
+    --text: #e6edf7;
+    --muted: #98a9c4;
+    --accent: #60a5fa;
+    --accent-soft: #172a4d;
+    --warn: #fbbf24;
+    --warn-bg: #352710;
+    --ok: #4ade80;
+    --ok-bg: #103222;
+    --err: #f87171;
+    --err-bg: #38171c;
+    --purple: #c084fc;
+    --purple-bg: #2a1b47;
+    --code-bg: #060a14;
+    --code-text: #e2e8f0;
+    --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, 'Noto Sans Thai', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    min-height: 100vh;
+    max-width: 1360px;
+    margin: 0 auto;
+  }
+
+  /* Sidebar */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 20px 16px;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+  }
+  .brand-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .brand {
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+  }
+  .brand span { color: var(--accent); }
+  .theme-btn {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .theme-btn:hover { border-color: var(--accent); }
+
+  .nav-group {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 16px 8px 6px;
+  }
+  .nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 10px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: background 0.15s;
+  }
+  .nav a:hover { background: var(--surface-2); }
+  .nav a.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .pill {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .pill-blue { background: var(--accent-soft); color: var(--accent); }
+  .pill-ok { background: var(--ok-bg); color: var(--ok); }
+  .pill-warn { background: var(--warn-bg); color: var(--warn); }
+  .pill-purple { background: var(--purple-bg); color: var(--purple); }
+  .pill-err { background: var(--err-bg); color: var(--err); }
+
+  /* Main */
+  .main {
+    min-width: 0;
+    max-width: 100%;
+    padding: 28px 34px 72px;
+  }
+
+  .hero {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb 60%, #0ea5e9);
+    color: #fff;
+    padding: 26px 28px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
+  .hero h1 { margin: 0 0 8px; font-size: 26px; line-height: 1.25; }
+  .hero p { margin: 0; opacity: 0.94; font-size: 14.5px; }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+  }
+  .stat {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 10px 12px;
+  }
+  .stat b { display: block; font-size: 18px; }
+  .stat small { font-size: 12px; opacity: 0.9; }
+
+  section { scroll-margin-top: 20px; margin-bottom: 28px; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px 24px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    max-width: 100%;
+  }
+  .card + .card { margin-top: 16px; }
+  .sec-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sec-head h2 { margin: 0; font-size: 20px; }
+  h3 { margin: 18px 0 8px; font-size: 16px; color: var(--accent); }
+  p { margin: 8px 0; }
+  ul, ol { margin: 8px 0 10px; padding-left: 20px; }
+  li { margin: 4px 0; }
+
+  .callout {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-soft);
+    padding: 12px 14px;
+    border-radius: 0 10px 10px 0;
+    margin: 12px 0;
+    font-size: 14px;
+  }
+  .callout-warn {
+    border-left-color: var(--warn);
+    background: var(--warn-bg);
+  }
+  .callout-ok {
+    border-left-color: var(--ok);
+    background: var(--ok-bg);
+  }
+  .callout-lecture {
+    border-left-color: var(--purple);
+    background: var(--purple-bg);
+  }
+  .callout-lecture strong.lec-tag {
+    color: var(--purple);
+    display: inline-block;
+    margin-bottom: 4px;
+  }
+
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin: 12px 0;
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 12px 0;
+  }
+  .mini-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 13px 14px;
+  }
+  .mini-box strong { display: block; margin-bottom: 4px; font-size: 14.5px; }
+
+  .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin: 10px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  th, td {
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th {
+    background: var(--surface-2);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+
+  code {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 12.5px;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 14px 16px;
+    border-radius: 10px;
+    overflow-x: auto;
+    font-size: 12.5px;
+    line-height: 1.55;
+    margin: 10px 0;
+  }
+  pre code { background: none; border: none; padding: 0; color: inherit; }
+
+  .flow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .flow-step {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .flow-arrow { color: var(--accent); font-weight: 800; }
+
+  /* Lab Accordions */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--surface-2);
+    padding: 12px 15px;
+    margin: 10px 0;
+  }
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14.5px;
+  }
+  details[open] summary { margin-bottom: 10px; color: var(--accent); }
+
+  /* Interactive Quiz */
+  .quiz-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+  }
+  .quiz-score { font-weight: 800; font-size: 15px; }
+  .btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    padding: 7px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+  }
+  .q-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+    background: var(--surface-2);
+  }
+  .q-title { font-weight: 700; margin-bottom: 10px; font-size: 14.5px; }
+  .q-opts { display: grid; gap: 8px; }
+  .q-opt {
+    text-align: left;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 13.5px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .q-opt:hover:not(:disabled) { border-color: var(--accent); }
+  .q-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 700; }
+  .q-opt.wrong { background: var(--err-bg); border-color: var(--err); color: var(--err); }
+  .q-explain {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 13px;
+    display: none;
+  }
+  .q-explain.show { display: block; }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); }
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: auto;
+      z-index: 20;
+      border-right: none;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .nav-group { display: none; }
+    .nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 4px;
+    }
+    .nav a {
+      white-space: nowrap;
+      flex: 0 0 auto;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+    }
+    .main { padding: 18px 14px 56px; }
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-2, .grid-3 { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand-row">
+      <div class="brand">INT504 <span>Exam Prep</span></div>
+      <button id="theme-toggle" class="theme-btn" type="button">🌙 Dark</button>
+    </div>
+    <nav class="nav" id="toc">
+      <div class="nav-group">ทฤษฎี (สไลด์ + คลิป Class 1–5)</div>
+      <a href="#overview">ภาพรวม &amp; รูปแบบสอบ <span class="pill pill-purple">New</span></a>
+      <a href="#ch1">1. Process &amp; Teamwork <span class="pill pill-blue">Class 1</span></a>
+      <a href="#ch2">2. TR, Proxy &amp; Testing <span class="pill pill-ok">Sp 1–4</span></a>
+      <a href="#ch3">3. Logic, API &amp; Errors <span class="pill pill-warn">Sp 2–4</span></a>
+      <a href="#ch4">4. Auth &amp; Security <span class="pill pill-err">PBI 3,10</span></a>
+      <a href="#ch5">5. Clash, Time &amp; UI <span class="pill pill-purple">Sp 3–4</span></a>
+      <div class="nav-group">แล็บ, Deploy &amp; ฝึกทำข้อสอบ</div>
+      <a href="#lab">คู่มือสอบแล็บแก้ Req <span class="pill pill-ok">Lab</span></a>
+      <a href="#deploy">สอน Deploy ตั้งแต่ศูนย์ <span class="pill pill-blue">Docker</span></a>
+      <a href="#quiz">ควิซทดสอบ 24 ข้อ <span class="pill pill-purple">Quiz</span></a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="hero" id="overview">
+      <h1>INT504 Integrated Project — คู่มือติวสอบทฤษฎี + แล็บ</h1>
+      <p>สรุปครบจาก <strong>สไลด์ Class 1–5 + คลิปสอนทั้ง 5 คาบ (Spoken Insights)</strong> + Workbook 4.1.0 + โปรเจกต์จริง <code>itb-csv</code> ของทีมเรา</p>
+      <div class="hero-stats">
+        <div class="stat"><b>50%</b><small>Working Software (UAT)</small></div>
+        <div class="stat"><b>30%–40%</b><small>Technical Exam (ทฤษฎี + แล็บ)</small></div>
+        <div class="stat"><b>20%</b><small>Project Management</small></div>
+        <div class="stat"><b>&ge; 30%</b><small>Contribution ขั้นต่ำ (&lt;20% ติด I)</small></div>
+      </div>
+    </div>
+
+    <section>
+      <div class="card">
+        <div class="sec-head">
+          <h2>รูปแบบข้อสอบจริง &amp; กติกาตัดเกรด (สรุปจากปากอาจารย์ในคลิป Class 1–5)</h2>
+          <span class="pill pill-purple">Spoken Exam Intel</span>
+        </div>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>1. พาร์ตทฤษฎี (Individual · Closed-book)</strong>
+            &bull; สอบ <strong>วันศุกร์ที่ 11 ธ.ค.</strong> (วันสุดท้ายของสัปดาห์สอบ) ในห้อง Lab<br>
+            &bull; <strong>ทุกคนสอบข้อสอบชุดเดียวกัน</strong> ครอบคลุม <strong>FE + BE + DB + Infra</strong> (ไม่แยกตาม Role ในทีม!)<br>
+            &bull; เน้นวัดความเข้าใจจริงใน <strong>Requirement ทุก PBI (รวม PBI 13–15 ที่เป็น Could Have!)</strong>, กฎการทำงาน (เช่น Daily Meeting), และเหตุผลเบื้องหลังสถาปัตยกรรม เพื่อดักคนที่โยนให้ AI ปั่นผ่านเทสต์โดยไม่เข้าใจงาน
+          </div>
+          <div class="mini-box">
+            <strong>2. พาร์ตแล็บปฏิบัติ (Individual VM · Automated Test)</strong>
+            &bull; อาจารย์จะประกาศ <strong>Code Freeze</strong> แล้วรัน script <strong>Clone repo ของทีมเรา</strong> (หลังสแกนเอาโน้ต/ไฟล์ต้องห้ามออก) ลง <strong>VM ส่วนตัวของแต่ละคน</strong><br>
+            &bull; โจทย์คือ <strong>แก้/เพิ่ม Requirement บนโค้ดทีมตัวเอง</strong> (FE + BE, DB อาจมีเล็กน้อย) โดนได้ทุก PBI รวม 13–15<br>
+            &bull; <strong>ต้อง Deploy / Start Container เอง!</strong> ตรวจให้คะแนนรายบุคคลด้วย <strong>Playwright Automated Test</strong> (ถ้า deploy ไม่ขึ้น = เทสต์ไม่ผ่านทั้งหมด)
+          </div>
+        </div>
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">กติกาตัดเกรด &amp; Contribution (พูดใน Class 1, 4, 5):</strong><br>
+          &bull; <strong>Must-Have (PBI 1–8)</strong> ต้องผ่านครบ ไม่งั้นติด <code>I</code> (ไม่แก้เทอมหน้าเป็น <code>F</code>) · ผ่าน Must-Have + สอบพอใช้ &asymp; <strong>C / C+</strong> · อยากได้ <strong>A</strong> ต้องผ่านเกือบทุก PBI <strong>และ</strong> คะแนนสอบดี<br>
+          &bull; <strong>Contribution</strong>: <code>&ge; 30%</code> ได้คะแนน Working Software เต็มของทีม (ทำเกิน 33% เช่น 40–50% <em>ไม่มีโบนัส</em> กันคนแบกเดี่ยว) · <code>&lt; 30%</code> โดนหักคะแนน · <code>&lt; 20%</code> <strong>ติด <code>I</code></strong>!<br>
+          &bull; <strong>Final Snapshot (จันทร์ 23:59:59)</strong> ใช้ตัดเกรดจริง! PBI เก่า (เช่น PBI 4) ห้ามพังเด็ดขาด — ให้ติด <strong>Git Tag</strong> ตอนที่ผ่านไว้ Rollback เผื่อทำ PBI ใหม่ไม่ทัน
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch1">
+      <div class="card">
+        <div class="sec-head">
+          <h2>บทที่ 1: Process, Daily Meeting &amp; Teamwork</h2>
+          <span class="pill pill-blue">Class 1 หน้า 3–26</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>จุดเก็งข้อสอบ (อาจารย์ยกตัวอย่างเอง!):</strong><br>
+          <strong>Daily Meeting</strong> ในวิชานี้ต้องจัด <strong>อย่างน้อย 4 วัน/สัปดาห์</strong> (<code>at least 4 days/week</code>, ส่วน Week 1 อย่างน้อย 2 วัน) · แต่ละคนพูด <strong>ไม่เกิน 5 นาที</strong> (<code>&lt; 5 minutes each</code>) · เปิดกล้องทุกคน + อัดวิดีโอเก็บใน Teams channel (เช่น <code>daily-week1-20261028.mp4</code>)
+        </div>
+
+        <h3>1.1 Daily Meeting (Class 1 หน้า 22–24, Sprint 1 หน้า 20, Sprint 2 หน้า 32)</h3>
+        <ul>
+          <li><strong>เป้าหมาย</strong>: <code>Inspect progress toward the Sprint Goal</code> (ตรวจความคืบหน้าเทียบ Sprint Goal)</li>
+          <li><strong>3 คำถามหลัก</strong>:
+            <ol>
+              <li><code>What have I done since last meeting?</code> (ทำอะไรไปบ้างตั้งแต่ประชุมครั้งก่อน)</li>
+              <li><code>What am I working on today?</code> (วันนี้จะทำอะไร)</li>
+              <li><code>What problems are preventing me from achieving this?</code> (ติดปัญหาอะไรอยู่ไหม)</li>
+            </ol>
+          </li>
+          <li><strong>Guideline</strong>: กระชับ สั้น (ถ้าต้องคุยยาวกว่า 5 นาที ให้แยกไปคุยหลังจบ Daily Meeting) · ทำเป็นเวลาประจำ ไม่ต้องรอให้งานเสร็จก่อนค่อยรายงาน · นับรวมการช่วยเพื่อนและการศึกษาค้นคว้าด้วย</li>
+        </ul>
+
+        <h3>1.2 Spike — การหาความรู้ก่อนลงมือทำ (Class 1 หน้า 14–16)</h3>
+        <p><strong>Spike</strong> = <code>Knowledge acquisition</code> (ได้ความรู้จากการลงมือทำ เช่น Prototype, PoC, Study, Experiment)</p>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>Technical Spike — ถาม <code>how</code> / <code>which</code></strong>
+            จะสร้างยังไง / เลือกใช้เทคโนโลยีหรือ data type อะไร<br>
+            <em>ตัวอย่างในสไลด์</em>: แสดงเวลาตาม local timezone, validate email, ส่ง LINE (PoC), กัน Race Condition (PoC + Experiment), <code>created_at</code>/<code>updated_at</code>, UTF-8, Keycloak, ตรวจ JWT ใน Express
+          </div>
+          <div class="mini-box">
+            <strong>Functional Spike — ถาม <code>what</code></strong>
+            ระบบควรทำงานกับผู้ใช้ยังไง ลำดับไหน และ edge case เป็นยังไง (Leffingwell, 2011)<br>
+            <em>ตัวอย่างในสไลด์</em>: จะเสนอคิวที่ถูกยกเลิกให้ waiting list ยังไงไม่ให้คนไข้ 2 คนกดรับพร้อมกัน
+          </div>
+        </div>
+
+        <h3>1.3 Team Work, Swarming, Pair Programming &amp; Task Board (Class 1 หน้า 18–26)</h3>
+        <div class="grid-3">
+          <div class="mini-box">
+            <strong>Swarming (หน้า 19)</strong>
+            สมาชิกที่มีเวลาว่างมารุมช่วยทำ PBI ที่เริ่มไปแล้วให้เสร็จก่อน ค่อยเริ่ม PBI ใหม่ · หลีกเลี่ยงการแบ่ง role ตายตัว · ทุกคนต้องมีงาน dev ทุกสัปดาห์
+          </div>
+          <div class="mini-box">
+            <strong>Pair Programming (หน้า 20)</strong>
+            คนหนึ่งเขียน อีกคน review → ได้ <code>Better code</code>, <code>Better design</code>, <code>Collective ownership &amp; sharing knowledge</code>
+          </div>
+          <div class="mini-box">
+            <strong>Task Board (หน้า 25–26)</strong>
+            ใช้ GitHub Project · <strong>Must-have lists</strong> 3 ช่อง: <code>To-do</code>, <code>Doing</code>, <code>Done</code> · Assign คนได้มากกว่า 1 คน + แนบ artefacts/links
+          </div>
+        </div>
+
+        <div class="callout">
+          <strong>Work Ethics (Class 1 หน้า 18, Sprint 1–3):</strong> ห้ามแอบอ้างงานคนอื่น · ห้าม fake mockup page/data · <em>"Use AI to learn, not to build: you are accountable for every line you submit."</em>
+        </div>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">เจาะลึกจากคลิปอาจารย์ (Class 1–3):</strong>
+          <ul>
+            <li><strong>Daily Meeting ต้องต่างวันกัน 4 วัน</strong>: ห้ามอัดรวดเดียว 4 คลิปในวันเดียว! ต้องอัปโหลดวันต่อวันลง private channel เพื่อตรวจ timestamp ได้ และ<strong>ทุกคนต้องเปิดกล้องตอบครบ 3 คำถามเอง</strong> (ห้ามมีโฆษกพูดแทนทั้งทีม)</li>
+            <li><strong>ห้าม DM ถามอาจารย์เรื่อง Requirement</strong>: ผิดหลัก <strong>Scrum Transparency</strong> — ต้องถามใน Teams channel สาธารณะของวิชา หรือมาถามใน Clinic วันศุกร์ เพื่อให้ทุกทีมเห็นคำตอบพร้อมกัน</li>
+            <li><strong>เป้าหมายหลักของ Pair Programming / Swarming ใน INT504</strong>: คือ <strong>Knowledge Sharing</strong> ให้เพื่อนที่อ่อนกว่าตามทัน (ไม่ใช่แค่เรื่องคุณภาพโค้ด)</li>
+            <li><strong>ทำไมบังคับใช้ GitHub Projects (ห้าม Jira/Notion)</strong>: เพื่อให้ Classroom50 และอาจารย์ติดตาม activity แบบ real-time ได้; ควรแตก Task ให้เล็ก (<code>&lt; 4 ชม.</code>/task) และ<strong>ห้ามไปเปิด Issue ใน repo โจทย์ของอาจารย์</strong></li>
+            <li><strong>Pain Point จริงของระบบ <code>itb-csv</code></strong>: ระบบ ACIS ใหม่ไม่รองรับ <strong>5-week modules</strong> และบล็อกคาบที่เวลาซ้อนกัน จนเจ้าหน้าที่ต้องใส่คาบหลอก 1 ชม.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch2">
+      <div class="card">
+        <div class="sec-head">
+          <h2>บทที่ 2: Technical Requirements, Proxy, Gate &amp; Testing</h2>
+          <span class="pill pill-ok">Sprint 1–4</span>
+        </div>
+
+        <h3>2.1 Technical Requirements 8 ข้อ (TR-01 ถึง TR-08)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ID</th><th>ข้อกำหนด</th><th>วิธีตรวจ (Gate / Tests)</th></tr></thead>
+            <tbody>
+              <tr><td><code>TR-01</code></td><td>เข้าจากอินเทอร์เน็ตได้ที่ <code>https://bscit.sit.kmutt.ac.th/intproj26/&lt;TEAM-PATH&gt;/</code> และ API ใต้ <code>.../api/v1/</code> (Frontend เรียกเฉพาะ API ตัวเอง + Keycloak)</td><td><code>TC-GATE-1</code> (ตอบใน 5s), <code>TC-TR-1</code></td></tr>
+              <tr><td><code>TR-02</code></td><td>มี 4 components: <strong>proxy, frontend, backend, database</strong> แยก container กัน</td><td>VM check ผ่าน <code>int504check</code> (docker compose port 443 มี &ge; 4 containers)</td></tr>
+              <tr><td><code>TR-03</code></td><td>ใช้ <strong>UTF-8</strong> ทุกส่วน รวมถึง MySQL (<code>utf8mb4</code> ทั้ง table และ connection ตอน seed!)</td><td>VM check + <code>TC-PBI1-4</code> (เช่น <code>Jul 26–Aug 23</code> ห้ามเพี้ยนเป็น <code>â€“</code>)</td></tr>
+              <tr><td><code>TR-04</code></td><td>External Auth (<strong>Keycloak</strong> OIDC + PKCE <code>S256</code>) · Guest ไม่ต้องล็อกอิน · <strong>ไม่เก็บข้อมูลนักศึกษาใน DB</strong> (อ่านจาก token) แต่เก็บ <code>lecturers</code> เป็น program data</td><td>PBI 3, PBI 10 tests</td></tr>
+              <tr><td><code>TR-05</code></td><td>Frontend: HTML/CSS/JS <strong>ห้ามใช้ JS framework</strong> (React, Vue, Angular, Svelte, Alpine.js) — <em>jQuery และ CSS framework ใช้ได้</em> · Backend: <strong>Express + Prisma</strong> · DB: <strong>MySQL</strong></td><td><code>TC-TR-2</code> + VM check (<code>package.json</code> ต้องมี <code>express</code> &amp; <code>@prisma/client</code>)</td></tr>
+              <tr><td><code>TR-06</code></td><td>Frontend <strong>ห้าม reload หน้าหรือ fetch ซ้ำโดยไม่จำเป็น</strong> (ใน 1 page load ไม่ขอข้อมูลเดิมซ้ำ; มี schedules ครบแล้วไม่ขออีก)</td><td><code>TC-PBI2-7</code>, <code>TC-PBI2-8</code>, Tests 4.1.1 นับทุก GET</td></tr>
+              <tr><td><code>TR-07</code></td><td>DB มีแถวและ ID ตรงตาม Test Data เป๊ะ (เขียน seed script เอง) + <code>sessions</code> <strong>1,181 แถว</strong> (IDs 1–1181)</td><td>API tests</td></tr>
+              <tr><td><code>TR-08</code></td><td>API response มี <strong>exact fields</strong> ตาม API sheet เท่านั้น (ห้ามขาด ห้ามเกิน)</td><td>API tests</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>2.2 เส้นทาง Request ผ่าน Two Proxies (Sprint 1 หน้า 12, Sprint 2 หน้า 6)</h3>
+        <div class="flow-row">
+          <div class="flow-step">Browser<br><small>bscit.sit.kmutt.ac.th/intproj26/&lt;TEAM-PATH&gt;/</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">University Proxy<br><small>valid TLS certificate</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Course Proxy<br><small>forwards by team path</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Your VM (HTTPS :443)<br><small>proxy &middot; frontend &middot; backend &middot; database</small></div>
+        </div>
+        <ul>
+          <li><code>&lt;TEAM-PATH&gt;</code> = ชื่อทีม + ขีด + 24 ตัวอักษร/ตัวเลขสุ่ม (เก็บเป็นความลับในทีมกันลอกงาน) ส่วน <code>/api/v1/health</code> ยังคืน <code>"team": "ip26-&lt;name&gt;"</code></li>
+          <li>VM check ใช้ <strong>Docker Engine</strong> (ไม่ใช้ podman) ผ่าน account <code>int504check</code> แบบ read-only (<code>docker ps</code>, <code>inspect</code>, <code>top</code>)</li>
+        </ul>
+
+        <h3>2.3 Acceptance Tests, Gate, Commitment &amp; Definition of Done (Sprint 1–4)</h3>
+        <div class="grid-3">
+          <div class="mini-box">
+            <strong>3 โหมดของ Playwright Test</strong>
+            &bull; <code>api</code>: เทส Backend ตรงๆ (<strong>Counts for Done</strong>)<br>
+            &bull; <code>ui</code>: เทส Frontend โดย stub API (<em>Development aid</em>, แต่ล็อกอิน Keycloak จริง)<br>
+            &bull; <code>e2e</code>: เทสทั้งระบบจริง (<strong>Counts for Done</strong>)
+          </div>
+          <div class="mini-box">
+            <strong>3 รอบของ Test Runner</strong>
+            &bull; <strong>Run Now</strong>: กดได้ทุก 15 นาที (ปิดก่อน Scheduled ~5–10 นาที ห้ามแก้ Last Minute)<br>
+            &bull; <strong>Trial</strong>: จันทร์ 18:00 (ซ้อมใหญ่ ไม่ตัดสิน Done)<br>
+            &bull; <strong>Snapshot</strong>: จันทร์ <strong>23:59:59</strong> (<strong>ตัดสิน Done</strong>) + รันตี 02:00 ทุกวัน (ดูแนวโน้ม ไม่คิดคะแนน)
+          </div>
+          <div class="mini-box">
+            <strong>Commitment &amp; DoD</strong>
+            &bull; Commit เรียงตามลำดับ Backlog <strong>ห้ามข้าม</strong> (ไม่ commit ก่อน 17:00 = commit ทั้งหมดให้)<br>
+            &bull; Committed แต่ไม่ Done = <strong>โดนหักคะแนน</strong> / Done โดยไม่ commit = <strong>ได้คะแนนเต็ม</strong><br>
+            &bull; <strong>DoD</strong> = Gate ผ่าน + ทุก Test Case ของ PBI นั้นผ่าน (และเทส PBI เก่าทั้งหมดซ้ำทุกสัปดาห์)
+          </div>
+        </div>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">เจาะลึกจากคลิปอาจารย์ (Class 2–5 — เหตุผลเชิงสถาปัตยกรรมที่มักออกสอบ!):</strong>
+          <ul>
+            <li><strong>ทำไมต้องแยก 4 Containers (แยก Proxy กับ Frontend ทั้งที่ใช้ Nginx เหมือนกัน)?</strong> → 1) Independent scaling 2) Separation of concerns 3) Route <code>/api</code> ภายใน Docker network โดย<strong>ไม่ต้องเปิด port 3000 ของ Backend ออกนอก</strong> และ 4) <strong>เลี่ยงปัญหา CORS</strong> (ทุกอย่างอยู่ origin เดียวกัน)</li>
+            <li><strong>ทำไมต้องมี 2 Proxies (University + Course Proxy)?</strong> → Course Proxy ทำหน้าที่ส่งผ่าน 1:1 (preserve path + Real-IP) เพื่อให้จัดการ routing ทีมเองได้โดยไม่ต้องขอแอดมินคณะแก้ config ตลอด · <strong>ห้ามลง Nginx บน VM Host</strong>, <strong>ห้ามใช้ Podman</strong> (ต้อง Docker Engine), และ<strong>ห้ามแตะ <code>int504check</code></strong></li>
+            <li><strong>ทำไมต้อง <code>/api/v1/</code> &amp; DTO (TR-08)?</strong> → <code>/v1/</code> เพื่อ API versioning / backwards compatibility; TR-08 (exact fields) เพื่อ <strong>Privacy &amp; Security</strong> (เช่น Guest ห้ามได้รับฟิลด์ <code>room</code> หลุดไป)</li>
+            <li><strong>Test Runner &amp; Auto-Retry</strong>: Runner เทียบผลกับ Reference App ของอาจารย์; ถ้าเกิด infra failure จะ auto-retry ที่ <strong>5, 10, 15 นาที</strong> — <strong>ห้าม restart container ระหว่างรอ retry!</strong> · Server runner สุ่ม Student ID เยอะกว่า local เพื่อดักการ hardcode</li>
+            <li><strong>Playwright &amp; Flaky Tests</strong>: รันขนาน <strong>4 Workers</strong> (ระวัง Reset/Seed data ตีกันเอง) · ควรซ้อมรันบน <strong>VM ของทีม</strong> เพราะอยู่ network เดียวกับ Keycloak (latency เหมือน Runner จริง) · อย่าลืม Reset DB หลังเทสต์มือเอง ไม่งั้น PBI เก่า (เช่น PBI 4) จะตายตอน Snapshot!</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch3">
+      <div class="card">
+        <div class="sec-head">
+          <h2>บทที่ 3: Business Logic, REST API &amp; Error Order</h2>
+          <span class="pill pill-warn">Sprint 2–4</span>
+        </div>
+
+        <h3>3.1 สูตร Student ID &amp; Fixed vs Option (Sprint 2 หน้า 12, 18)</h3>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>โครงสร้าง Student ID (11 หลัก)</strong>
+            เช่น <code>68</code> (entry year) + <code>504504</code> (program code) + <code>010</code> (number)<br>
+            &bull; <code>yearLevel = (2569 mod 100) - entryYear + 1</code> (เช่น 68 &rarr; Year 2)<br>
+            &bull; <code>studentGroup</code> ดูจากช่วง <code>student_group_ranges</code><br>
+            &bull; โปรแกรมผิดหรือเลขอยู่นอกช่วง &rarr; <code>404 student-not-found</code> (แต่ถ้าไม่ครบ 11 หลัก &rarr; <code>400</code>)<br>
+            &bull; <strong>Backend เป็นคนคำนวณทั้งหมด Frontend ห้ามคำนวณเอง!</strong>
+          </div>
+          <div class="mini-box">
+            <strong>กฎ <code>fixed = true</code> vs <code>false</code></strong>
+            &bull; <code>fixed = true</code>: CORE ที่มี group (A/B) <strong>หรือ</strong> CORE ไม่มี group ที่มีแค่ 1 section (เช่น <code>INT504</code>)<br>
+            &bull; <code>fixed = false</code>: CORE ไม่มี group ที่มีหลาย section (เช่น <code>LNG202</code>) <strong>หรือ</strong> ELECTIVE ทุกวิชา<br>
+            &bull; <strong>กับดัก SQL</strong>: <code>?studentGroup=A</code> ต้องเอาแถวที่ <code>group = 'A' OR group IS NULL</code> เพราะใน SQL <code>group = 'A'</code> ไม่เป็นจริงสำหรับ <code>NULL</code> (ถ้าลืม <code>INT504</code> จะหาย!)
+          </div>
+        </div>
+
+        <h3>3.2 RFC 9457 Problem Details &amp; ลำดับการเช็ก Error (Sprint 3 หน้า 10–11, Sprint 4 หน้า 20)</h3>
+        <p>ทุก error <code>400–499</code> ต้องคืน <code>Content-Type: application/problem+json</code> พร้อม <code>type</code> (<code>urn:itb-csv:problem:...</code>), <code>title</code> (เหมือนกันทุกครั้งของ type เดียวกัน), <code>status</code>, <code>detail</code> และ <code>errors</code> (เฉพาะ 400, ระบุ <strong>ทุกฟิลด์ที่ผิด</strong> ไม่ใช่แค่ตัวแรก)</p>
+
+        <div class="flow-row">
+          <div class="flow-step">1. <code>401</code><br><small>Who are you? (Valid token)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">2. <code>403</code><br><small>May you? (Role / Own ID / Owner)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">3. <code>400</code><br><small>Is request right? (Validation)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">4. <code>404</code><br><small>Does it exist? (Not found)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">5. <code>409</code><br><small>Does it conflict? (State/Clash)</small></div>
+        </div>
+
+        <div class="callout">
+          <strong>หลักคิด: "Check first what needs no data" (ตรวจสิ่งที่ไม่ต้องเปิด DB ก่อน)</strong><br>
+          &bull; ภายใน <code>404</code>: <code>student-not-found</code> / <code>lecturer-not-found</code> มาก่อน · ใน PUT selections: <code>selection-not-found</code> ก่อน <code>section-not-found</code><br>
+          &bull; ภายใน <code>409</code>: <code>already-selected</code> ก่อน <code>schedule-clash</code> · ใน Sprint 4: <code>schedule-clash</code> อยู่ท้ายสุดเสมอ<br>
+          &bull; <strong>ข้อยกเว้นพิเศษใน Sprint 4</strong>: <code>403 not-your-session</code> และ <code>403 not-your-makeup</code> เช็กก่อน <code>400</code> <strong>เฉพาะเมื่อทั้งอาจารย์และ record มีอยู่จริง</strong> (ถ้าไม่มีตัวใดตัวหนึ่งให้ปล่อยผ่านไปตอบ <code>404</code> ทีหลัง)
+        </div>
+
+        <h3>3.3 HTTP Methods &amp; Status Codes ในระบบ</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Method</th><th>ใช้เมื่อไหร่</th><th>Status สำเร็จ</th><th>ตัวอย่างใน itb-csv</th></tr></thead>
+            <tbody>
+              <tr><td><code>GET</code></td><td>อ่านข้อมูล (ไม่แก้ state)</td><td><code>200</code></td><td><code>/schedules</code>, <code>/semester</code>, <code>/sessions?date=</code>, <code>/holiday-sessions</code></td></tr>
+              <tr><td><code>POST</code></td><td>สร้างข้อมูลใหม่ หรือ batch action</td><td><code>201</code> / <code>200</code></td><td><code>POST .../selections</code> (201), <code>POST .../makeups</code> (201), <code>POST .../holiday-cancellations</code> (200)</td></tr>
+              <tr><td><code>PUT</code></td><td>แทนที่/อัปเดตทั้งก้อน หรือ upsert</td><td><code>200</code></td><td><code>PUT .../selections/{courseId}</code>, <code>PUT .../cancellation</code>, <code>PUT .../makeups/{id}</code></td></tr>
+              <tr><td><code>PATCH</code></td><td>เปลี่ยนสถานะบางส่วน</td><td><code>200</code></td><td><code>PATCH .../cancellation</code> (<code>RESTORED</code>), <code>PATCH .../makeups/{id}</code> (<code>CANCELLED</code>)</td></tr>
+              <tr><td><code>DELETE</code></td><td>ลบข้อมูล / test-support reset</td><td><code>204</code> (no body)</td><td><code>DELETE .../selections/{courseId}</code>, <code>DELETE .../cancellations</code>, <code>DELETE .../makeups</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">เจาะลึกจากคลิปอาจารย์ (Class 2–4 — กับดัก DB, Prisma &amp; Error Order):</strong>
+          <ul>
+            <li><strong>ทำไมเรียงตารางตาม <code>course.id</code> แทน <code>course.code</code>?</strong> → ถ้าเรียงตามตัวอักษร <code>G</code>/<code>L</code> มาก่อน <code>I</code> (<code>GEN</code>/<code>LNG</code> จะขึ้นก่อน <code>INT</code>) การเรียงด้วย <code>course.id</code> ทำให้ <code>INT</code> ขึ้นก่อน ตามด้วย <code>DSI</code>, <code>LNG</code>, <code>GEN</code></li>
+            <li><strong><code>courses</code> Composite Unique <code>(code, title)</code></strong>: ห้ามตั้ง Unique แค่ <code>code</code> เดี่ยว เพราะวิชา Selected Topics (<code>INT403</code>, <code>INT521</code>, <code>INT540</code>) ใช้รหัสซ้ำกันแต่ชื่อวิชาต่างกัน</li>
+            <li><strong>กับดัก Prisma + MySQL <code>TIME</code></strong>: JS ไม่มีชนิด <code>TIME</code> ทำให้ Prisma แปลงเป็น <code>DateTime</code> ที่ปี <code>1970-01-01</code> — ระวัง timezone เลื่อน <code>+7h</code> และต้อง slice เฉพาะ <code>HH:MM</code></li>
+            <li><strong><code>created_at</code> / <code>updated_at</code></strong>: ใน <code>selections</code> ต้องใช้เวลาของ MySQL (<code>DEFAULT CURRENT_TIMESTAMP</code>) ไม่ใช่ <code>new Date()</code> ของ Node · <em>ข้อยกเว้น Sprint 4</em>: เมื่อส่ง <code>X-Today</code> มาทดสอบ ต้องให้ Server logic เขียนเวลาจำลองลง DB แทน!</li>
+            <li><strong>เหตุผลเบื้องหลัง Error Order (<code>401 &rarr; 403 &rarr; 400 &rarr; 404 &rarr; 409</code>)</strong>: <code>401/403</code> ก่อน <code>400/404</code> เพื่อ <strong>Security</strong> (กันคนไม่มี token ยิงสุ่มเดา schema/ข้อมูล); <code>400</code> ก่อน <code>404</code> เพื่อ <strong>Performance</strong> (เช็ก format ก่อนไม่ต้องเสียเวลา query DB); และ <code>400</code> ต้องรวม <strong>ทุกฟิลด์ที่ผิด</strong> (Path + Query + Body) ส่งกลับครั้งเดียว</li>
+            <li><strong>ทำไมเก็บ <code>lecturers</code> ใน DB ได้ (ไม่ขัด TR-04)?</strong> → เพราะ Lecturer เป็น <strong>Program Data</strong> ที่ผูกกับตารางสอนโดยตรง (ต่างจาก Student ที่ไม่ได้ผูก) · รหัส <code>504504</code> ใช้แทน <code>130500</code> เพื่อไม่ให้ชนรหัสนศ.จริง และควร cache <code>student_group_ranges</code> + <code>academic_settings</code> ใน memory ตอน startup</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch4">
+      <div class="card">
+        <div class="sec-head">
+          <h2>บทที่ 4: Authentication &amp; Security (Keycloak + JWT)</h2>
+          <span class="pill pill-err">Sprint 2–3 · PBI 3 &amp; PBI 10</span>
+        </div>
+
+        <h3>4.1 OpenID Connect (OIDC) Authorization Code Flow + PKCE (S256)</h3>
+        <ul>
+          <li><strong>Browser ทำ sign-in กับ Keycloak โดยตรง — Backend ไม่เคยเห็นรหัสผ่านของผู้ใช้!</strong></li>
+          <li>หน้า Home (<code>index.html</code>) ห้ามติดต่อ Keycloak · หน้า <code>my-schedule.html</code> เรียก <code>keycloak.init({ onLoad: 'login-required', pkceMethod: 'S256', checkLoginIframe: false })</code></li>
+          <li>Endpoint ที่เปิดให้ Guest ไม่ต้องมี token: <code>GET /api/v1/health</code>, <code>GET /api/v1/schedules</code>, <code>GET /api/v1/semester</code></li>
+          <li>Endpoint ใต้ <code>/students/</code>, <code>/lecturers/</code>, <code>/year-levels/</code> ต้องแนบ <code>Authorization: Bearer &lt;access token&gt;</code></li>
+        </ul>
+
+        <h3>4.2 Backend ตรวจ JWT 4 อย่างก่อนเชื่อ Token (Sprint 3 หน้า 13)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>สิ่งที่ตรวจ (ถ้าไม่ผ่าน = <code>401 unauthorized</code>)</th><th>เงื่อนไขที่ผ่าน</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><strong>Signature</strong></td><td>ตรวจสอบด้วย public keys ของ realm ที่ JWKS URL (<code>.../realms/itb-csv/protocol/openid-connect/certs</code>)</td></tr>
+              <tr><td>2</td><td><strong>Issuer (<code>iss</code>)</strong></td><td>ต้องตรงกับ <code>https://bscit.sit.kmutt.ac.th/intproj26/keycloak/realms/itb-csv</code></td></tr>
+              <tr><td>3</td><td><strong>Expiry (<code>exp</code>)</strong></td><td>ยังไม่หมดอายุ (อนุญาต clock leeway ได้ไม่เกิน <strong>5 วินาที</strong>)</td></tr>
+              <tr><td>4</td><td><strong>Client (<code>azp</code>)</strong></td><td><code>azp</code> ต้องเท่ากับ <code>TEAM-CODE</code> ของทีมเรา (<em>Token ของวิชานี้ไม่มี <code>aud</code> จึงต้องเช็ก <code>azp</code></em> — token ของทีมอื่นห้ามผ่าน!)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>หลังผ่าน 4 ข้อแล้ว ค่อยใช้ <code>preferred_username</code> และ <code>realm_access.roles</code> ตรวจสิทธิ์ <strong><code>403 forbidden</code></strong>: <code>/students/{id}</code> ต้องมี role <code>student</code> + username ตรง id · <code>/lecturers/{u}</code> ต้องมี role <code>lecturer</code> + username ตรง · <code>/year-levels/</code> role ใดก็ได้ใน 2 ตัวนี้</p>
+
+        <h3>4.3 อายุ Token และ <code>keycloak.updateToken(30)</code> (Sprint 3 หน้า 14)</h3>
+        <div class="grid-3">
+          <div class="mini-box"><strong>Access Token</strong>อายุ <strong>1 ชั่วโมง</strong> — ส่งไปกับทุก protected request</div>
+          <div class="mini-box"><strong>Refresh Token</strong><code>keycloak-js</code> เก็บไว้ขอ access token ใหม่ หมดอายุพร้อม session</div>
+          <div class="mini-box"><strong>Session</strong>อายุ <strong>10 ชั่วโมง</strong> (idle หรือ total) หรือจนกว่าจะกด Sign Out</div>
+        </div>
+        <div class="callout callout-ok">
+          <strong>ทำไมหน้าเว็บที่ถูกต้องไม่ควรเจอ 401/403?</strong> เพราะก่อนยิง request ทุกครั้ง หน้าเว็บเรียก <code>await keycloak.updateToken(30)</code> (ถ้าเหลือเวลาน้อยกว่า 30 วินาทีให้ต่ออายุก่อน ถ้าต่อไม่ได้แสดงว่า session จบแล้ว ให้เรียก <code>keycloak.login()</code> พากลับไปล็อกอินใหม่โดยไม่ส่ง request) — ดังนั้นถ้ายังได้ <code>401/403</code> กลับมา แสดงว่ามีความผิดปกติ ให้เปิด <strong>Session Dialog</strong> (modal ปิดด้วย Esc ไม่ได้ มีปุ่ม Sign Out พากลับมาหน้าเดิม)
+        </div>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">เจาะลึกจากคลิปอาจารย์ (Class 4 — จุดที่พลาดบ่อยใน PBI 10):</strong>
+          <ul>
+            <li><strong>เช็ก <code>azp</code> (ห้าม Hardcode!)</strong>: ต้องเก็บ <code>TEAM-CODE</code> ใน Environment Variable — Test จะเอา Token ของทีมอื่นมายิงข้ามทีม ถ้าไม่เช็ก <code>azp</code> จะหลุด!</li>
+            <li><strong><code>typ</code> claim</strong>: ในทางปฏิบัติ Backend ที่ดีควรเช็กด้วยว่าเป็น Access Token (ไม่ใช่ Refresh Token) แม้เทสต์รอบนี้ยังไม่บังคับ</li>
+            <li><strong><code>try / catch</code> ครอบ <code>updateToken(30)</code></strong>: Sample code เดิมยังไม่มีจุดนี้ ต้องเพิ่ม <code>try/catch</code> เพื่อดักกรณี Session เกิน 10 ชม. / Refresh token หมดอายุ แล้วสั่ง <code>keycloak.login()</code> ให้ล็อกอินใหม่และ redirect กลับมาหน้าเดิม</li>
+            <li><strong>403 Forbidden ต้องเช็ก 2 ชั้น</strong>: เช็กทั้ง <strong>Role</strong> (<code>student</code>/<code>lecturer</code>) <strong>และ Ownership</strong> (<code>preferred_username</code> ใน Token ต้องตรงกับ <code>{studentId}</code> หรือ <code>{username}</code> ใน URL Path ด้วย!)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="ch5">
+      <div class="card">
+        <div class="sec-head">
+          <h2>บทที่ 5: Clash Rules, Calendar, Timezone &amp; UI Contract</h2>
+          <span class="pill pill-purple">Sprint 3–4 · PBI 11–15</span>
+        </div>
+
+        <h3>5.1 กฎเวลาชน (Overlap) — PBI 11 vs PBI 15</h3>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>PBI 11 (Student Selection Clash)</strong>
+            ชนเมื่อครบ <strong>3 เงื่อนไข</strong>:<br>
+            1) <strong>Same day</strong> (วันเดียวกัน)<br>
+            2) <strong>Times overlap</strong>: <code>startA &lt; endB &amp;&amp; startB &lt; endA</code> (ชนขอบ เช่น 12:30 กับ 12:30 <strong>ไม่ถือว่าชน</strong>)<br>
+            3) <strong>Weeks meet</strong> (ช่วงสัปดาห์ทับกันอย่างน้อย 1 สัปดาห์ เช่น 1–10 กับ 11–15 ไม่ชน)<br>
+            <em>หมายเหตุ</em>: เช็กทุกวันของ section (เช่น LNG320 sec 8 เรียน 2 วัน), ตอน Change ไม่นับ section เดิมของวิชานั้น, ยกเลิกคาบรายวัน (PBI 13) ไม่กระทบ PBI 11
+          </div>
+          <div class="mini-box">
+            <strong>PBI 15 (Make-up Clash — เช็กตามวันที่)</strong>
+            เช็กเฉพาะวันเดียวกัน (<code>startA &lt; endB &amp;&amp; startB &lt; endA</code>) กับ:<br>
+            1) คาบของ <strong>owner</strong> (sessions ที่ไม่ cancel รวมวันหยุด + scheduled makeups ของ owner)<br>
+            2) คาบ <strong>fixed</strong> ของกลุ่ม นศ. ที่วิชานั้นสอน + scheduled makeups ของคาบ fixed เหล่านั้น (CORE มี group &rarr; ปี+group นั้น; อื่นๆ &rarr; ปีนั้นทั้ง 2 group)<br>
+            3) scheduled makeups ของ schedule ตัวเอง (4.1.0)<br>
+            <em>ไม่เช็ก</em>: คาบที่ถูก cancel, คาบที่มันมาชดเชย, selections ของ นศ., ตัว make-up เองตอน move
+          </div>
+        </div>
+
+        <h3>5.2 Calendar, Sessions (1,181 แถว), Timezone &amp; <code>X-Today</code></h3>
+        <ul>
+          <li><strong>ตาราง <code>sessions</code></strong>: สร้างจาก script (1,181 แถว, ID 1–1181 เรียงตาม <code>date &rarr; start_time &rarr; schedule_id</code>) — 1 คาบต่อสัปดาห์สอน (<code>TEACHING</code>), <strong>รวมวันหยุด</strong> (อาจารย์ตัดสินใจยกเลิกเอง), <strong>ตัดวันในช่วงสอบ (<code>exam_periods</code>)</strong> เช่น จันทร์ 26/10/2026 (วันสุดท้ายของ Exam 2) และตัดวันนอกเทอม</li>
+          <li><strong>Timezone</strong>: DB เก็บ <code>created_at</code>/<code>updated_at</code> เป็น <strong>UTC</strong> · Backend เปรียบเทียบเวลาเป็น <strong>instant</strong> · หน้าเว็บแสดงและคำนวณ "วันนี้" เป็น <strong><code>Asia/Bangkok</code> เสมอ</strong> (แม้ browser อยู่โซน <code>America/Los_Angeles</code>!)</li>
+          <li><strong><code>X-Today</code> (Test Support ใน Sprint 4)</strong>: ISO 8601 พร้อม offset (<code>+07:00</code> หรือ <code>Z</code>) อ่านเฉพาะ <code>POST/PUT/PATCH</code> ของ PBI 13–15 ใช้จำลองเวลาปัจจุบันทั้งกฎ <code>session-started</code> และ timestamp ที่เขียนลง DB — <strong>หน้าเว็บจริงห้ามส่ง header นี้เด็ดขาด!</strong></li>
+          <li><strong>Started rule</strong>: คาบถือว่าเริ่มแล้วเมื่อ <code>date + startTime</code> (Bangkok) <code>&le; now</code> &rarr; ห้าม cancel / restore / move (<code>409 session-started</code>)</li>
+        </ul>
+
+        <h3>5.3 UI Contract — ทำไม Playwright ถึงหา Element แบบผู้ใช้ (Sprint 1 หน้า 13, Sprint 2 หน้า 22)</h3>
+        <ul>
+          <li><em>"A clickable <code>&lt;div&gt;</code> is not a button and a grid of <code>&lt;div&gt;</code>s is not a table"</em> — ต้องใช้ Semantic HTML (<code>&lt;button&gt;</code>, <code>&lt;table&gt;</code>, <code>&lt;th&gt;</code>, <code>&lt;dialog&gt;</code>)</li>
+          <li>ปุ่มที่ถูกเลือกใช้ <code>aria-pressed="true"</code> · Dialog ต้องเป็น <code>&lt;dialog&gt;</code> (ห้ามใช้ <code>alert()</code> / <code>confirm()</code> เพราะ Playwright ตรวจไม่ได้)</li>
+          <li>ตัวคั่น middle dot คือ <code>U+00B7</code> มีช่องว่างซ้ายขวา เช่น <code>Year 2 &middot; Group A</code>, <code>W14 &middot; 16/11/2026 - 22/11/2026</code></li>
+          <li><strong>Double-sided validation</strong>: Frontend disable ปุ่ม (<code>Save</code>, <code>Cancel Session</code>, <code>Change</code>) และ Backend ต้องเช็กซ้ำทุกกฎเสมอ</li>
+        </ul>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">เจาะลึกจากคลิปอาจารย์ (Class 4–5 — Business Logic &amp; Design Decisions ที่ออกสอบแน่!):</strong>
+          <ul>
+            <li><strong>Owner ระดับ Schedule (ไม่ใช่ Course/Section!)</strong>: ตัวอย่าง <code>INT182</code> (อาจารย์ 2 คนสอน Schedule เดียวกัน &rarr; Owner ทั้งคู่ ยกเลิกได้ทั้งคู่) vs <code>INT130</code> (อ.มนตรี Lecture, อ.โอฬาร Lab A, อ.สยาม Lab B &rarr; อยู่ Section เดียวกันแต่<strong>คนละ Schedule</strong> จึงยกเลิกคาบของอีกคนไม่ได้!)</li>
+            <li><strong>PBI 13 (Cancel / Restore / Holiday Batch)</strong>: ปุ่มปิด Dialog ยกเลิกตั้งชื่อว่า <strong><code>Keep Session</code></strong> (กันสับสนกับ Cancel Session) · <code>reason</code> ต้อง trim + 1–100 ตัวอักษร + <strong>ห้ามมี Newline</strong> (เฉพาะคาบปกติ, วันหยุดเป็น optional, Batch ไม่มีช่อง reason) · Holiday Batch ส่งได้สูงสุด <strong>20 IDs</strong> และกรณี <strong>Partial Success ยังคืน HTTP <code>200</code></strong> (แจกแจงสำเร็จ/ล้มเหลวใน body)</li>
+            <li><strong>ทำไม PBI 14 แยกตาราง <code>makeups</code> ออกจาก <code>sessions</code>?</strong> → เพื่อไม่ให้กระทบ API/Test เก่าของ PBI 12 โดย Backend ส่ง <code>sessions</code> กับ <code>makeups</code> แยกกัน แล้วให้ <strong>Frontend เป็นคน Merge + Sort ตามวันเวลาเอง</strong></li>
+            <li><strong>กฎสำคัญของ Make-up (PBI 14)</strong>:
+              1) 1 คาบที่ถูก Cancel นัด Make-up ได้<strong>มากกว่า 1 ครั้ง</strong> (เช่น แบ่งชดเชยครั้งละ 1 ชม. 3 สัปดาห์) ·
+              2) Default Date = <strong>วันพรุ่งนี้</strong> (กันติดกฎเวลาผ่านไปแล้ว) ·
+              3) ห้ามนัดในช่วง <strong>Exam Period</strong> แต่วันหยุดราชการและเสาร์-อาทิตย์นัดได้ (เวลา <code>08:00–21:00</code>) ·
+              4) การ Cancel Make-up เป็น <strong>Final (Restore หรือ Move ต่อไม่ได้)</strong> ·
+              5) กฎ <strong><code>409 HAS_MAKEUP</code></strong>: ห้าม Restore Session ถ้ายังมี Scheduled Make-up ผูกอยู่ (ต้องไป Cancel Make-up ก่อน!) ·
+              6) ตอน Move เก็บ <code>previous_*</code> เป็น <code>null</code> สำหรับฟิลด์ที่ไม่ได้เปลี่ยน เพื่อแสดง Diff ตามลำดับ <strong>Date &rarr; Time &rarr; Room</strong></li>
+            <li><strong>PBI 15 Clash &amp; <code>X-Today</code> Environment Check</strong>: ไม่เช็ก Clash กับ Selection Class ของ นศ. (ข้อมูลไม่นิ่ง/เด็กเยอะ) แต่เช็ก Fixed Class ที่ไม่มีกลุ่ม (เช่น <code>INT504</code>) · ส่วน <code>X-Today</code> ต้องเช็ก Env ด้วย: โหมด <strong><code>dev</code></strong> ใช้แทนนาฬิกาเครื่องและให้ Server Logic เขียน <code>created_at</code>/<code>updated_at</code> เอง, โหมด <strong><code>prod</code> ต้องมองข้าม Header นี้เด็ดขาด!</strong></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAB GUIDE -->
+    <section id="lab">
+      <div class="card">
+        <div class="sec-head">
+          <h2>สายแล็บ: คู่มือสอบแก้ Requirement (Change Request)</h2>
+          <span class="pill pill-ok">Lab Playbook</span>
+        </div>
+
+        <div class="callout callout-lecture">
+          <strong class="lec-tag">สิ่งที่ต้องทำได้เองในห้องสอบ Lab (จากคลิป Class 4–5):</strong>
+          <ul>
+            <li><strong>สภาพแวดล้อมห้องสอบ</strong>: Closed-book · อาจารย์ Clone Repo ของทีมเรา (commit ที่ Code Freeze) ลง <strong>VM ส่วนตัวของแต่ละคน</strong> · ตรวจให้คะแนนด้วยการรัน <strong>Automated Test (Playwright)</strong> รายบุคคล</li>
+            <li><strong>ห้ามตกม้าตายเรื่อง Deploy!</strong>: ต้องสั่งรันและแก้ปัญหา Docker เองเป็น (<code>docker compose up -d --build</code>, <code>docker ps</code>, <code>docker logs</code>, <code>npx prisma migrate deploy</code>) — อาจารย์เตือนชัดว่าคนที่เขียนโค้ดแล้วโยนให้เพื่อน deploy ตลอดจะพังในห้องสอบ!</li>
+            <li><strong>ใช้ Playwright เทสเฉพาะจุดให้เร็ว</strong>: ใช้ <code>--grep</code> หรือ <code>--project=api</code> / <code>--project=ui</code> เช็กจุดที่เพิ่งแก้ แทนที่จะรอเทสทั้งชุด</li>
+            <li><strong>อาจารย์พยายามแยกคะแนนบางส่วน FE/BE</strong>: แต่ถ้าทำได้ทั้งคู่และ deploy ขึ้นจะได้เปรียบมาก (DB ถ้ามีจะเล็กน้อย)</li>
+          </ul>
+        </div>
+
+        <h3>1. สูตร 4 ขั้นตอนเมื่อได้โจทย์แก้ Requirement ในห้องสอบ</h3>
+        <div class="flow-row">
+          <div class="flow-step">1. แยก Layer<br><small>แตะ DB / Backend / Frontend?</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">2. เปิดไฟล์เป้าหมาย<br><small>ตามแผนที่ด้านล่าง</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">3. แก้ล่างขึ้นบน<br><small>DB &rarr; Backend &rarr; Frontend</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">4. เช็ก 4 กับดัก<br><small>TR-06 / TR-08 / Order / UI</small></div>
+        </div>
+
+        <h3>2. แผนที่ไฟล์โปรเจกต์ <code>itb-csv</code> (หาไฟล์ให้เจอใน 10 วินาที)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ถ้าโจทย์สั่งแก้เรื่อง...</th><th>ไฟล์ที่ต้องเปิด</th></tr></thead>
+            <tbody>
+              <tr><td>ตาราง / คอลัมน์ใหม่ / Seed data</td><td><code>backend/prisma/schema.prisma</code>, <code>backend/prisma/migrations/.../migration.sql</code>, <code>backend/prisma/seed.js</code></td></tr>
+              <tr><td>Auth / ตรวจ Token / Role / 401 / 403</td><td><code>backend/middleware/auth.js</code>, <code>frontend/scripts/auth.js</code></td></tr>
+              <tr><td>Validation / RFC 9457 / 400</td><td><code>backend/middleware/validation.js</code></td></tr>
+              <tr><td>Guest Schedules / Student Profile / Selections / PBI 11 Clash</td><td><code>backend/index.js</code></td></tr>
+              <tr><td>Semester / Weekly Timetable API</td><td><code>backend/routes/timetable.js</code>, <code>backend/lib/calendar.js</code>, <code>backend/lib/session-format.js</code></td></tr>
+              <tr><td>Cancel / Restore / Holiday Sessions (PBI 13)</td><td><code>backend/routes/cancellations.js</code>, <code>backend/lib/cancellations.js</code>, <code>backend/lib/cancellation-store.js</code></td></tr>
+              <tr><td>Make-up / Extra Class (PBI 14–15)</td><td><code>backend/routes/makeups.js</code>, <code>backend/lib/makeups.js</code>, <code>backend/lib/makeup-store.js</code></td></tr>
+              <tr><td>หน้า Guest (Home + Year buttons)</td><td><code>frontend/index.html</code>, <code>frontend/main.js</code>, <code>frontend/style.css</code></td></tr>
+              <tr><td>หน้า My Schedule (Courses / Timetable / Holidays)</td><td><code>frontend/my-schedule.html</code>, <code>frontend/my-schedule.js</code>, <code>frontend/scripts/makeups.js</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>3. ฝึกคิดกับโจทย์จำลอง Change Request (คลิกเพื่อดูแนวทางแก้)</h3>
+        <details>
+          <summary>โจทย์จำลอง Level 1: เพิ่มกฎ "นักศึกษาเลือกวิชาใน Courses to Choose ได้สูงสุด 5 วิชา (เกินคืน 409 max-selections)"</summary>
+          <ul>
+            <li><strong>Layer ที่แตะ</strong>: Backend + Frontend (ไม่ต้องแก้ DB)</li>
+            <li><strong>Backend (<code>backend/index.js</code> ใน <code>POST .../selections</code>)</strong>: หลังเช็ก 401/403/400/404 และ <code>already-selected</code> ให้เช็ก <code>if (selections.length &gt;= 5)</code> คืน <code>409</code> <code>application/problem+json</code> type <code>urn:itb-csv:problem:max-selections</code></li>
+            <li><strong>Frontend (<code>frontend/my-schedule.js</code>)</strong>: ตอนกด <code>Select</code> ถ้าได้ <code>409</code> แยกด้วย <code>problem.type</code> ถ้าเป็น <code>max-selections</code> ให้เปิด Message Dialog แจ้งข้อความตามโจทย์ โดยไม่ reload และไม่ refetch</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>โจทย์จำลอง Level 2: เพิ่มคอลัมน์ "Credits" (หน่วยกิต) ในตาราง <code>courses</code> และแสดงในหน้า Home + API</summary>
+          <ul>
+            <li><strong>Layer ที่แตะ</strong>: DB &rarr; Backend &rarr; Frontend</li>
+            <li><strong>DB</strong>: เพิ่ม <code>credits Int</code> ใน <code>model Course</code> (<code>schema.prisma</code>) + สร้าง migration <code>ALTER TABLE courses ADD COLUMN credits ...</code> + เพิ่มค่าใน <code>seed.js</code></li>
+            <li><strong>Backend</strong>: เพิ่ม <code>credits: course.credits</code> ใน <code>formatSchedule</code> (<code>backend/index.js</code>) และ <code>formatSession</code>/<code>formatMakeup</code> ให้ครบทุก endpoint ที่คืน <code>course</code> (เช็ก TR-08!)</li>
+            <li><strong>Frontend</strong>: เพิ่ม <code>&lt;th&gt;Credits&lt;/th&gt;</code> ใน <code>index.html</code> และเพิ่ม <code>&lt;td data-testid="credits"&gt;</code> ในฟังก์ชันสร้างแถวของ <code>main.js</code></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>โจทย์จำลอง Level 3: เปลี่ยนกฎ PBI 13 ให้ "เหตุผลยกเลิกคาบ (reason) ต้องยาวอย่างน้อย 5 ตัวอักษร (ยกเว้นวันหยุด)"</summary>
+          <ul>
+            <li><strong>Layer ที่แตะ</strong>: Backend + Frontend (Validate ทั้งสองฝั่ง!)</li>
+            <li><strong>Backend (<code>backend/lib/cancellations.js</code>)</strong>: แก้เงื่อนไขความยาวของ <code>reason</code> จาก <code>1..100</code> เป็น <code>Array.from(reason).length &lt; 5 || Array.from(reason).length &gt; 100</code> คืน <code>400 validation-failed</code> field <code>reason</code> (ยังคงอนุญาตว่างเฉพาะวันหยุด)</li>
+            <li><strong>Frontend (<code>frontend/my-schedule.js</code> ใน <code>confirmSession</code>)</strong>: แก้ <code>validate()</code> ให้ disable ปุ่ม <code>Cancel Session</code> เมื่อ <code>(!holiday &amp;&amp; len &lt; 5) || (holiday &amp;&amp; len &gt; 0 &amp;&amp; len &lt; 5) || len &gt; 100</code></li>
+          </ul>
+        </details>
+      </div>
+    </section>
+
+    <!-- DEPLOY GUIDE -->
+    <section id="deploy">
+      <div class="card">
+        <div class="sec-head">
+          <h2>สอน Deploy ตั้งแต่เริ่มต้น (Docker Compose + VM + ห้องสอบ Lab)</h2>
+          <span class="pill pill-blue">Beginner Step-by-Step</span>
+        </div>
+
+        <div class="callout callout-warn">
+          <strong>ทำไมต้องฝึก Deploy เองให้คล่อง?</strong> ในคลิป Class 5 อาจารย์เตือนชัดว่าในห้องสอบ Lab ปฏิบัติ <strong>แต่ละคนจะได้ VM ส่วนตัวที่ clone repo ของทีมมา และต้องสั่ง Deploy / Start Docker Container เอง</strong> เพราะระบบตรวจด้วย Automated Test (Playwright) — ถ้า deploy ไม่ขึ้น = คะแนนส่วนนั้นเป็น 0 ทันที!
+        </div>
+
+        <h3>0. ถ้าเริ่มจากเครื่องเปล่า 0% (ยังไม่มีทั้ง Docker, Dockerfile และ <code>docker-compose.yml</code>)</h3>
+        <p>กรณีได้ VM Ubuntu เปล่าๆ หรืออยากสร้างชุด Docker ขึ้นมาเองตั้งแต่ศูนย์ ให้ทำ 2 อย่างนี้ก่อนเริ่มสเต็ปปกติ:</p>
+
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>0A. ติดตั้ง Docker Engine + Docker Compose บน Ubuntu</strong>
+            <em>กฎ TR-02 (Class 2): ต้องใช้ <strong>Docker Engine</strong> เท่านั้น ห้ามใช้ Podman และห้ามลง Nginx บน VM Host!</em>
+            <pre><code># 1) ติดตั้ง Docker Engine + Compose plugin
+curl -fsSL https://get.docker.com | sudo sh
+
+# 2) เพิ่ม user ปัจจุบันเข้ากลุ่ม docker (จะได้ไม่ต้องพิมพ์ sudo)
+sudo usermod -aG docker $USER
+newgrp docker
+
+# 3) เช็คว่าติดตั้งสำเร็จ
+docker --version
+docker compose version</code></pre>
+          </div>
+          <div class="mini-box">
+            <strong>0B. โครงสร้างไฟล์ที่ต้องมีในโปรเจกต์</strong>
+            <pre><code>project-root/
+├── docker-compose.yml     &larr; สั่งรัน 4 containers พร้อมกัน
+├── .env                   &larr; TEAM_CODE, MYSQL_ROOT_PASSWORD (ห้าม push!)
+├── proxy/
+│   ├── default.conf       &larr; กฎ routing ของ Nginx proxy
+│   └── certs/             &larr; cert.pem, key.pem (ห้าม push!)
+├── frontend/
+│   └── Dockerfile         &larr; build Nginx เสิร์ฟ HTML/CSS/JS
+└── backend/
+    └── Dockerfile         &larr; build Node 20 + Express + Prisma</code></pre>
+            <em>หมายเหตุ:</em> ในโปรเจกต์ของทีมเรา (และ VM สอบ Lab) ไฟล์เหล่านี้มีอยู่ใน Git repo แล้ว ยกเว้น <code>.env</code> กับ <code>proxy/certs/</code>
+          </div>
+        </div>
+
+        <details>
+          <summary>0C-1. ตัวอย่างไฟล์ <code>docker-compose.yml</code> (คลิกเพื่อดูโค้ดเต็ม + คำอธิบาย)</summary>
+          <pre><code>services:
+  proxy:                              # 1) ตัวรับ request จากภายนอก (:80, :443)
+    image: nginx:alpine
+    container_name: proxy
+    ports: ["80:80", "443:443"]       # เปิดเฉพาะ proxy ออกนอกเครื่อง
+    volumes:
+      - ./proxy/default.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./proxy/certs:/etc/nginx/certs:ro
+    depends_on: [frontend, backend]
+    restart: always
+
+  frontend:                           # 2) เสิร์ฟไฟล์หน้าเว็บ (HTML/CSS/JS)
+    build: ./frontend                 # อ่านจาก frontend/Dockerfile
+    container_name: frontend
+    expose: ["80"]                    # เปิดเฉพาะใน Docker network
+    restart: always
+
+  backend:                            # 3) Express + Prisma API
+    build: ./backend                  # อ่านจาก backend/Dockerfile
+    container_name: backend
+    environment:
+      DATABASE_URL: "mysql://root:${MYSQL_ROOT_PASSWORD:-rootpass}@database:3306/itb_csv"
+      PORT: 3000
+      TEAM_CODE: "${TEAM_CODE}"       # ใช้เช็ก azp ใน JWT (PBI 10)
+    expose: ["3000"]                  # ห้ามเปิด port 3000 ออกนอก VM!
+    depends_on:
+      database: { condition: service_healthy }  # รอ MySQL พร้อมก่อนค่อยรัน
+    restart: always
+
+  database:                           # 4) MySQL 8.4 (UTF-8 / utf8mb4)
+    image: mysql:8.4
+    container_name: database
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-rootpass}"
+      MYSQL_DATABASE: "itb_csv"
+    volumes: [db_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: always
+
+volumes:
+  db_data:</code></pre>
+        </details>
+
+        <details>
+          <summary>0C-2. ตัวอย่าง <code>frontend/Dockerfile</code> และ <code>backend/Dockerfile</code> (คลิกเพื่อดู)</summary>
+          <div class="grid-2">
+            <div>
+              <strong><code>frontend/Dockerfile</code></strong>
+              <pre><code>FROM nginx:alpine
+COPY index.html /usr/share/nginx/html/index.html
+COPY my-schedule.html /usr/share/nginx/html/my-schedule.html
+COPY main.js /usr/share/nginx/html/main.js
+COPY my-schedule.js /usr/share/nginx/html/my-schedule.js
+COPY style.css /usr/share/nginx/html/style.css
+COPY scripts /usr/share/nginx/html/scripts
+EXPOSE 80</code></pre>
+            </div>
+            <div>
+              <strong><code>backend/Dockerfile</code></strong>
+              <pre><code>FROM node:20-alpine
+RUN apk add --no-cache openssl
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npx prisma generate
+EXPOSE 3000
+CMD ["sh", "-c", "npx prisma migrate deploy &amp;&amp; node prisma/seed.js &amp;&amp; node index.js"]</code></pre>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>0C-3. ตัวอย่าง <code>proxy/default.conf</code> (Nginx Reverse Proxy Routing)</summary>
+          <pre><code>server {
+    listen 80;
+    listen 443 ssl;
+    server_name _;
+
+    ssl_certificate /etc/nginx/certs/cert.pem;
+    ssl_certificate_key /etc/nginx/certs/key.pem;
+
+    # ส่ง /intproj26/&lt;TEAM-PATH&gt;/api/v1/... ไปที่ backend:3000
+    location ~ ^/intproj26/[^/]+/api/v1/ {
+        rewrite ^/intproj26/[^/]+(/api/v1/.*)$ $1 break;
+        proxy_pass http://backend:3000;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    # ส่ง /intproj26/&lt;TEAM-PATH&gt;/... ไปที่ frontend:80
+    location ~ ^/intproj26/[^/]+/ {
+        rewrite ^/intproj26/[^/]+/(.*)$ /$1 break;
+        proxy_pass http://frontend:80;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    # กรณีเข้าตรงๆ บน localhost
+    location /api/v1/ { proxy_pass http://backend:3000/api/v1/; }
+    location /        { proxy_pass http://frontend:80/; }
+}</code></pre>
+        </details>
+
+        <h3>1. เข้าใจก่อน: 4 Containers ใน <code>docker-compose.yml</code> ของทีมเราทำงานยังไง?</h3>
+        <div class="flow-row">
+          <div class="flow-step">1. <code>proxy</code> (Nginx)<br><small>เปิดพอร์ต :80 / :443 (SSL)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">2. <code>frontend</code> (Nginx)<br><small>เสิร์ฟ HTML/CSS/JS (:80 ภายใน)</small></div>
+          <span class="flow-arrow">&amp;</span>
+          <div class="flow-step">3. <code>backend</code> (Node 20)<br><small>Express + Prisma (:3000 ภายใน)</small></div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">4. <code>database</code> (MySQL 8.4)<br><small>utf8mb4 + volume <code>db_data</code></small></div>
+        </div>
+        <ul>
+          <li><strong><code>proxy</code></strong>: อ่าน config จาก <code>proxy/default.conf</code> และ SSL cert จาก <code>proxy/certs/</code> &rarr; ถ้า path เป็น <code>/api/v1/...</code> ส่งต่อไป <code>backend:3000</code>, ถ้าเป็นหน้าเว็บส่งต่อไป <code>frontend:80</code></li>
+          <li><strong><code>frontend</code></strong>: copy ไฟล์ <code>index.html</code>, <code>my-schedule.html</code>, <code>main.js</code>, <code>my-schedule.js</code>, <code>style.css</code>, <code>scripts/</code> เข้า Nginx <em>(ทุกครั้งที่แก้ไฟล์หน้าเว็บ ต้อง rebuild <code>frontend</code>!)</em></li>
+          <li><strong><code>backend</code></strong>: ตอนสตาร์ทจะรัน <code>npx prisma migrate deploy &amp;&amp; node prisma/seed.js &amp;&amp; node index.js</code> ให้อัตโนมัติ (ตาม <code>backend/Dockerfile</code>) และรอให้ <code>database</code> ผ่าน healthcheck ก่อนเสมอ</li>
+          <li><strong><code>database</code></strong>: เก็บข้อมูลไว้ใน Docker Volume ชื่อ <code>db_data</code> (ถ้าไม่ใส่ <code>-v</code> ตอน <code>down</code> ข้อมูลเก่าจะยังอยู่)</li>
+        </ul>
+
+        <h3>2. สิ่งที่ต้องมีก่อน Deploy ครั้งแรก (ไฟล์ที่ไม่ถูกเก็บใน Git)</h3>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>A. ไฟล์ <code>.env</code> ที่โฟลเดอร์ root ของโปรเจกต์</strong>
+            <pre><code>TEAM_CODE=ip26-&lt;ชื่อทีม&gt;
+MYSQL_ROOT_PASSWORD=rootpass</code></pre>
+            <em>สำคัญ:</em> ถ้าไม่มี <code>TEAM_CODE</code> ตัว Backend จะตรวจ <code>azp</code> ใน JWT ไม่ผ่าน (401 ทุก request!)
+          </div>
+          <div class="mini-box">
+            <strong>B. ไฟล์ Self-Signed SSL Cert ใน <code>proxy/certs/</code></strong>
+            ถ้าโฟลเดอร์ <code>proxy/certs/</code> ยังไม่มี <code>cert.pem</code> กับ <code>key.pem</code> ให้สร้างด้วยคำสั่งเดียว:
+            <pre><code>mkdir -p proxy/certs
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout proxy/certs/key.pem \
+  -out proxy/certs/cert.pem \
+  -subj "/CN=localhost"</code></pre>
+          </div>
+        </div>
+
+        <h3>3. ขั้นตอน Deploy แบบจับมือทำ 6 สเต็ป</h3>
+        <pre><code># สเต็ป 1: เข้าโฟลเดอร์โปรเจกต์บน VM
+cd ~/int504-2026-project-group-39   # (แก้เป็น path จริงบน VM)
+
+# สเต็ป 2: ดึงโค้ดล่าสุดจาก branch ที่ต้องการ
+git fetch origin
+git checkout sprint4-integration
+git pull origin sprint4-integration
+git log -1 --oneline                # เช็คว่าได้ commit ล่าสุดแล้ว
+
+# สเต็ป 3: เช็คว่ามี .env และ proxy/certs ครบ
+cat .env
+ls -la proxy/certs
+
+# สเต็ป 4: Build และ Start ทั้ง 4 Containers
+# แบบ A (ปกติ — เก็บข้อมูล DB เดิมไว้):
+docker compose up -d --build
+
+# แบบ B (ล้าง DB ใหม่ทั้งหมด — ใช้เมื่อแก้ migration / seed หรืออยากเคลียร์ข้อมูลทดสอบก่อน Snapshot):
+docker compose down -v
+docker compose up -d --build
+
+# สเต็ป 5: เช็คสถานะ 4 Containers และดู Log ของ Backend
+docker compose ps                   # ต้องเห็น proxy, frontend, backend, database เป็น Up ทั้งหมด
+docker compose logs -f backend      # ดูว่า migrate + seed ผ่าน และ server รันแล้ว (กด Ctrl+C เพื่อออก)
+
+# สเต็ป 6: ทดสอบยิง API Health Check บน VM
+curl -sk https://localhost/api/v1/health
+# ควรได้ JSON กลับมา เช่น {"status":"ok","team":"ip26-..."}</code></pre>
+
+        <h3>4. คำสั่งลัดตอนแก้โค้ด (ไม่ต้องรอ Rebuild ทั้งระบบ)</h3>
+        <ul>
+          <li>แก้เฉพาะ <strong>Frontend</strong> (HTML/CSS/JS): <code>docker compose up -d --build frontend</code></li>
+          <li>แก้เฉพาะ <strong>Backend</strong> (Node/Express): <code>docker compose up -d --build backend</code></li>
+          <li>แก้เฉพาะ <strong>Nginx config</strong> (<code>proxy/default.conf</code>): <code>docker compose restart proxy</code></li>
+          <li>อยากรีรันเฉพาะ <strong>Seed</strong> โดยไม่ rebuild: <code>docker compose exec backend node prisma/seed.js</code></li>
+          <li>อยากเข้าไปเช็คตารางใน <strong>MySQL</strong>: <code>docker compose exec database mysql -uroot -prootpass itb_csv</code></li>
+        </ul>
+
+        <h3>5. คู่มือแก้ปัญหาเฉพาะหน้าตอน Deploy พัง (Troubleshooting 30 วินาที)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>อาการที่เจอ</th><th>สาเหตุยอดฮิต</th><th>วิธีแก้ทันที</th></tr></thead>
+            <tbody>
+              <tr><td><code>backend</code> ขึ้น <code>Restarting</code> ตลอด</td><td>Prisma migration พัง / checksum ไม่ตรง / syntax error ใน JS</td><td>รัน <code>docker compose logs --tail=50 backend</code> ดูบรรทัดแดง · ถ้าเป็นเรื่อง migration ให้รัน <code>docker compose down -v &amp;&amp; docker compose up -d --build</code></td></tr>
+              <tr><td>เข้าเว็บได้ แต่ยิง API ได้ <code>502 Bad Gateway</code></td><td><code>backend</code> ยังสตาร์ทไม่เสร็จ หรือ crash ไปแล้ว</td><td>เช็ก <code>docker compose ps</code> และ <code>docker compose logs backend</code></td></tr>
+              <tr><td>Protected API คืน <code>401 unauthorized</code> ทั้งที่ล็อกอินแล้ว</td><td>ลืมตั้ง <code>TEAM_CODE</code> ใน <code>.env</code> หรือตั้งไม่ตรงกับ <code>azp</code></td><td>แก้ <code>.env</code> แล้วรัน <code>docker compose up -d backend</code> เพื่อโหลด env ใหม่</td></tr>
+              <tr><td><code>proxy</code> สตาร์ทไม่ขึ้น</td><td>ไม่มี <code>proxy/certs/cert.pem</code> หรือพอร์ต <code>80/443</code> ถูกใช้อยู่</td><td>เช็ก <code>ls proxy/certs</code> และเช็กว่าไม่มี Nginx บน VM host (ห้ามลง Nginx นอก Docker!)</td></tr>
+              <tr><td>แก้ Frontend แล้วหน้าเว็บยังไม่เปลี่ยน</td><td>ลืม <code>--build</code> หรือ browser จำ cache เก่า</td><td>รัน <code>docker compose up -d --build frontend</code> แล้วกด <code>Ctrl+Shift+R</code> (Hard Reload)</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+      <div class="card">
+        <div class="sec-head">
+          <h2>ควิซทดสอบตัวเอง (24 ข้อ — ออกตรงจากสไลด์ + คลิปอาจารย์ Class 1–5)</h2>
+          <span class="pill pill-purple">Interactive Quiz</span>
+        </div>
+        <div class="quiz-bar">
+          <div class="quiz-score" id="quiz-score">คะแนน: 0 / 24 (ตอบแล้ว 0 ข้อ)</div>
+          <button type="button" class="btn btn-ghost" id="quiz-reset">เริ่มทำใหม่</button>
+        </div>
+        <div id="quiz-container"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const QUESTIONS = [
+  {
+    q: "1. ตามสไลด์ Class 1 ของวิชานี้ ทีมต้องจัด Daily Meeting อย่างน้อยกี่วันต่อสัปดาห์ และแต่ละคนควรพูดไม่เกินกี่นาที?",
+    opts: [
+      "อย่างน้อย 5 วัน/สัปดาห์ คนละไม่เกิน 15 นาที",
+      "อย่างน้อย 4 วัน/สัปดาห์ (2 วันใน Week 1) คนละไม่เกิน 5 นาที",
+      "อย่างน้อย 3 วัน/สัปดาห์ คนละไม่เกิน 10 นาที",
+      "สัปดาห์ละ 1 ครั้งในคาบเรียน"
+    ],
+    ans: 1,
+    exp: "Class 1 หน้า 24 และ Sprint 1 หน้า 20 ระบุชัดว่า at least 4 days/week (2 days in week 1) และ should be less than 5 minutes each (ถ้าคุยยาวกว่า 5 นาทีให้คุยต่อหลัง Daily Meeting)"
+  },
+  {
+    q: "2. ข้อใดอธิบาย 'Technical Spike' กับ 'Functional Spike' ได้ถูกต้องตาม Class 1 หน้า 14?",
+    opts: [
+      "Technical Spike ถาม what (พฤติกรรมผู้ใช้) / Functional Spike ถาม how (วิธีเขียนโค้ด)",
+      "Technical Spike ถาม how/which (วิธีสร้าง, data type) / Functional Spike ถาม what (ลำดับการทำงานและ edge cases ของผู้ใช้)",
+      "Technical Spike ใช้เฉพาะตอน deploy / Functional Spike ใช้เฉพาะตอนเทส",
+      "ทั้งสองอย่างเหมือนกัน แค่เรียกต่างกัน"
+    ],
+    ans: 1,
+    exp: "Class 1 หน้า 14: Technical spike asks how/which (how to build something); Functional spike asks what (what the user does, in what order, and what happens at the edges)."
+  },
+  {
+    q: "3. 'Swarming' ในสไลด์ Class 1 หน้า 19 หมายถึงอะไร?",
+    opts: [
+      "แบ่งงานให้แต่ละคนรับผิดชอบ role เดียวตายตัวตลอดเทอม",
+      "ให้ทุกคนแยกกันทำคนละ PBI พร้อมๆ กันให้ได้มากที่สุด",
+      "สมาชิกที่ว่างมารุมช่วยทำ PBI ที่เริ่มไปแล้วให้เสร็จก่อน ค่อยเริ่ม PBI ใหม่",
+      "การยิง load test ใส่เซิร์ฟเวอร์พร้อมกันหลายคน"
+    ],
+    ans: 2,
+    exp: "Class 1 หน้า 19: Swarming = team members with available capacity gather to work on an item to finish what has already been started before moving ahead to start work on new items (PBI)."
+  },
+  {
+    q: "4. คอลัมน์บังคับ (Must-have lists) บน Task Board ตาม Class 1 หน้า 26 คือข้อใด?",
+    opts: [
+      "Backlog, Review, Deployed",
+      "To-do, Doing, Done",
+      "Planned, Coding, Testing, Done",
+      "Sprint, Daily, Retrospective"
+    ],
+    ans: 1,
+    exp: "Class 1 หน้า 26: Must-have lists : To-do, doing, done"
+  },
+  {
+    q: "5. ในการประเมินผลของวิชานี้ (Class 1 หน้า 8) สัดส่วนคะแนนและเงื่อนไขขั้นต่ำรายบุคคลคือข้อใด?",
+    opts: [
+      "Working software 50%, Technical exam 30%, Project management 20% และแต่ละคนต้อง contribute อย่างน้อย 30%",
+      "Working software 60%, Technical exam 20%, Project management 20% และไม่มีขั้นต่ำ",
+      "Working software 40%, Technical exam 40%, Project management 20% และขั้นต่ำ 25%",
+      "Working software 70%, Technical exam 30% ไม่มีคะแนน PM"
+    ],
+    ans: 0,
+    exp: "Class 1 หน้า 8: Working software 50%, Technical (knowledge) Exam 30%, Project management 20% และ Each team member must contribute at least 30% or the individual score will be penalized accordingly."
+  },
+  {
+    q: "6. ข้อใดกล่าวถูกต้องเกี่ยวกับ Gate และ Technical Requirements (TR-02, TR-03, TR-05)?",
+    opts: [
+      "สามารถใช้ React หรือ Vue บน Frontend ได้ถ้ามี Vite",
+      "ถ้า Gate ไม่ผ่าน ระบบจะข้ามไม่รัน PBI tests เลย และไม่มี PBI ใหม่ที่ Done",
+      "สามารถใช้ jQuery ไม่ได้ เพราะถือเป็น JavaScript framework",
+      "ตั้ง utf8mb4 แค่ที่ตาราง MySQL ก็พอ ไม่ต้องสนใจ connection charset"
+    ],
+    ans: 1,
+    exp: "Sprint 2 หน้า 3–4: A failed gate stops everything (ไม่มี PBI ใด Done) · อนุญาต jQuery (DOM library ไม่ใช่ framework) แต่ห้าม React/Vue/Angular/Svelte/Alpine · และ UTF-8 ต้องเช็กทั้ง connection charset ตอน seed ด้วย"
+  },
+  {
+    q: "7. ในโหมดรัน Playwright tests 3 แบบ (api, ui, e2e) แบบไหนบ้างที่นับคะแนนสำหรับ Done (Sprint 1 หน้า 15)?",
+    opts: [
+      "นับทั้ง api, ui และ e2e",
+      "นับเฉพาะ e2e อย่างเดียว",
+      "นับ api และ e2e (ส่วน ui เป็น development aid)",
+      "นับเฉพาะ ui และ api"
+    ],
+    ans: 2,
+    exp: "Sprint 1 หน้า 15: api (Counts for Done), e2e (Counts for Done), ส่วน ui (API ถูก stub ไว้) เป็น A development aid"
+  },
+  {
+    q: "8. กฎการ Commit PBI บน Sprint Portal (Sprint 2 หน้า 8) ข้อใดถูกต้อง?",
+    opts: [
+      "ข้ามไป commit PBI ที่ง่ายกว่าก่อนได้",
+      "ถ้าไม่กด commit ก่อน 17:00 จะถือว่าไม่ commit เลย (0 PBI)",
+      "ต้อง commit เรียงตามลำดับห้ามข้าม; ไม่ commit ก่อน 17:00 ระบบจะ commit ทุก PBI ที่เปิดให้; Done โดยไม่ commit ยังได้คะแนนเต็ม",
+      "ถ้า Done โดยไม่ commit จะไม่ได้คะแนน"
+    ],
+    ans: 2,
+    exp: "Sprint 2 หน้า 8: Commit in backlog order, without skipping. No commitment by 17:00 = every offered PBI is committed for you. Committed not Done = penalised; Done without committing still earns full credit."
+  },
+  {
+    q: "9. ทำไม query ?studentGroup=A ใน GET /api/v1/year-levels/{n}/schedules ต้องเช็ก group = 'A' OR group IS NULL (Sprint 2 หน้า 12)?",
+    opts: [
+      "เพราะวิชา ELECTIVE มี student_group เป็น A",
+      "เพราะใน SQL ค่า group = 'A' ไม่เป็นจริงสำหรับ NULL ถ้าลืมเช็ก NULL วิชา CORE ที่ไม่มีกลุ่มอย่าง INT504 จะหายไป",
+      "เพราะ MySQL ไม่รองรับ enum ('A', 'B')",
+      "เพื่อแสดงวิชาของ Group B ด้วย"
+    ],
+    ans: 1,
+    exp: "Sprint 2 หน้า 12: Forget the null and INT504 disappears from every Year 2 schedule. In SQL, group = 'A' is not true for NULL."
+  },
+  {
+    q: "10. ลำดับการตรวจสอบ Error ที่ถูกต้องตาม PBI 9 (Sprint 3 หน้า 11) คือข้อใด?",
+    opts: [
+      "400 → 401 → 403 → 404 → 409",
+      "401 → 403 → 400 → 404 → 409",
+      "401 → 400 → 403 → 404 → 409",
+      "404 → 401 → 403 → 400 → 409"
+    ],
+    ans: 1,
+    exp: "Sprint 3 หน้า 11: Check first what needs no data → 401 (Who are you?) → 403 (May you?) → 400 (Is request right?) → 404 (Does it exist?) → 409 (Does it conflict?)."
+  },
+  {
+    q: "11. Backend ต้องตรวจสอบ JWT 4 อย่างก่อนเชื่อ Token (Sprint 3 หน้า 13) ข้อใดถูกต้อง?",
+    opts: [
+      "Signature, iss, exp (leeway ≤ 5s), และ azp = TEAM-CODE (token วิชานี้ไม่มี aud)",
+      "Signature, iss, aud = TEAM-CODE, และ password",
+      "Signature, preferred_username, role, และ room",
+      "แค่ decode payload อ่าน preferred_username ก็พอ"
+    ],
+    ans: 0,
+    exp: "Sprint 3 หน้า 13: 4 checks = 1) Signature (JWKS), 2) Issuer (iss), 3) Expiry (exp, leeway ≤ 5s), 4) Client (azp = TEAM-CODE; our tokens have no aud)."
+  },
+  {
+    q: "12. ทำไมใน PBI 10 หน้าเว็บจึงเรียก keycloak.updateToken(30) ก่อนยิง protected request (Sprint 3 หน้า 14)?",
+    opts: [
+      "เพื่อบังคับให้ผู้ใช้กรอกรหัสผ่านใหม่ทุก 30 วินาที",
+      "ถ้า access token เหลืออายุน้อยกว่า 30 วินาที ให้ต่ออายุก่อนส่ง request ทำให้หน้าเว็บที่ถูกต้องไม่ควรเจอ 401/403",
+      "เพื่อเก็บ refresh token ลง MySQL",
+      "เพื่อให้ token มีอายุเพิ่มเป็น 30 ชั่วโมง"
+    ],
+    ans: 1,
+    exp: "Sprint 3 หน้า 14: updateToken(30) ต่ออายุ access token ก่อนส่งถ้าเหลือน้อยกว่า 30s (เผื่อเวลาถึง backend) ถ้าต่อไม่ได้ให้ login ใหม่โดยไม่ส่ง request ดังนั้นถ้ายังได้ 401/403 แปลว่ามี fault จึงเปิด Session Dialog"
+  },
+  {
+    q: "13. ใน PBI 11 วิชา A เรียนวันจันทร์ 09:30–12:30 (สัปดาห์ 1–15) กับวิชา B เรียนวันจันทร์ 12:30–15:30 (สัปดาห์ 1–15) ถือว่าเวลาชนกันหรือไม่?",
+    opts: [
+      "ชน เพราะอยู่คนละ section",
+      "ชน เพราะเรียนวันเดียวกันและสัปดาห์ทับกัน",
+      "ไม่ชน เพราะเวลาแค่แตะกัน (12:30 ชนขอบไม่ถือว่า overlap)",
+      "ไม่ชน เฉพาะกรณีเป็นวิชา ELECTIVE"
+    ],
+    ans: 2,
+    exp: "Sprint 3 หน้า 16: One starts before the other ends. 09:30-12:30 and 12:30-15:30 do not overlap: they only touch."
+  },
+  {
+    q: "14. ข้อใดกล่าวถูกต้องเกี่ยวกับ Header X-Today ใน Sprint 4 (Sprint 4 หน้า 17)?",
+    opts: [
+      "Frontend ต้องส่ง X-Today ไปกับทุก request เพื่อให้ Backend รู้เวลาของเครื่องผู้ใช้",
+      "เป็น Test Support อ่านเฉพาะ POST/PUT/PATCH ของ PBI 13–15; หน้าเว็บจริงห้ามส่งเด็ดขาด; ถ้า format ผิดคืน 400",
+      "ใช้สำหรับ GET /api/v1/semester เท่านั้น",
+      "ส่งได้เฉพาะ offset +07:00 ห้ามส่ง Z"
+    ],
+    ans: 1,
+    exp: "Sprint 4 หน้า 17 + Workbook 4.1.0: X-Today เป็น test support อ่านเฉพาะ POST/PUT/PATCH ของ PBI 13–15 (รองรับ +hh:mm, -hh:mm, Z), ค่าผิดคืน 400 field X-Today, และหน้าเว็บจริงห้ามส่ง (Tests 4.1.0 จะ fail ทันทีถ้าหน้าเว็บส่ง)"
+  },
+  {
+    q: "15. ใน PBI 13 (Workbook 4.1.0) เมื่ออาจารย์กด Restore คาบเรียนที่เคยถูกยกเลิก ค่า reason ใน session_cancellations จะเป็นอย่างไร?",
+    opts: [
+      "เก็บ reason เดิมที่เคยยกเลิกไว้เหมือนเดิม",
+      "ถูกเซ็ตเป็น null และ status เป็น RESTORED",
+      "ลบแถวออกจากตาราง session_cancellations ทันที",
+      "เปลี่ยน reason เป็นคำว่า 'Restored'"
+    ],
+    ans: 1,
+    exp: "Workbook 4.1.0 (doc-history & API): PATCH .../cancellation ตั้ง status = 'RESTORED', reason = null, และอัปเดต updatedAt เป็นเวลาปัจจุบัน (แถวเดิมยังอยู่เพื่อแสดง Note 'Restored on ...')"
+  },
+  {
+    q: "16. จากคลิปอาจารย์ (Class 1 & 4) เกี่ยวกับ Contribution และเกรดของวิชานี้ ข้อใดถูกต้อง?",
+    opts: [
+      "ถ้าทำคนเดียว 50% จะได้คะแนนโบนัสเพิ่มจากทีม",
+      "Contribution ≥ 30% ได้คะแนน Working Software เต็มของทีม (ทำเกินไม่มีโบนัส), < 30% โดนหักคะแนน, และ < 20% ติด I",
+      "แค่ผ่าน PBI 1–4 ก็ได้เกรด C แล้ว",
+      "ข้อสอบ Technical Exam แยกชุดสอบตาม Role (Frontend / Backend / Infra)"
+    ],
+    ans: 1,
+    exp: "Class 1 & 4: ต้องผ่าน Must-Have (PBI 1–8) ครบไม่งั้นติด I · Contribution ≥ 30% ได้คะแนนเต็ม (ตั้งใจไม่ให้โบนัสคนทำเกิน 33% เพื่อกันการแบกเดี่ยว) · ต่ำกว่า 20% ติด I · และข้อสอบ Technical Exam ทุกคนสอบชุดเดียวกันหมด!"
+  },
+  {
+    q: "17. เหตุผลหลักที่อาจารย์ห้าม DM มาถามเรื่อง Requirement ส่วนตัว (Class 1) คืออะไร?",
+    opts: [
+      "เพราะ MS Teams ไม่รองรับ DM",
+      "เพราะผิดหลัก Scrum Transparency — คำถามและคำตอบเรื่อง Requirement ต้องเปิดเผยให้ทุกทีมเห็นพร้อมกัน",
+      "เพราะอาจารย์ไม่ตอบคำถามเรื่อง Requirement เลย",
+      "เพราะต้องถามผ่าน GitHub Issue ใน repo ของอาจารย์แทน"
+    ],
+    ans: 1,
+    exp: "Class 1: การ DM ถามส่วนตัวผิดหลัก Scrum Transparency ต้องถามใน public channel ของวิชา หรือ Clinic วันศุกร์ (และห้ามไปเปิด Issue ใน repo โจทย์ของอาจารย์ด้วย!)"
+  },
+  {
+    q: "18. ทำไม TR-02 จึงบังคับแยก Container ของ Proxy ออกจาก Frontend ทั้งที่ทั้งคู่ใช้ Nginx เหมือนกัน (Class 2)?",
+    opts: [
+      "เพราะ Nginx ตัวเดียวเสิร์ฟไฟล์ HTML พร้อม reverse proxy ไม่ได้",
+      "เพื่อ Independent scaling, Separation of concerns, route /api ภายในโดยไม่เปิด port 3000 ออกนอก, และเลี่ยงปัญหา CORS",
+      "เพราะ Docker Compose บังคับให้มีอย่างน้อย 4 services เสมอ",
+      "เพื่อใช้ Podman แทน Docker Engine"
+    ],
+    ans: 1,
+    exp: "Class 2: แยก Proxy กับ Frontend เพื่อให้ scale แยกกันได้, แยกหน้าที่ชัดเจน (Separation of concerns), ซ่อน Backend port 3000 ไว้ใน Docker network, และอยู่ origin เดียวกันไม่ต้องติด CORS"
+  },
+  {
+    q: "19. ทำไมตารางรายวิชาจึงต้องเรียงตาม course.id แทนที่จะเรียงตาม course.code (Class 2–3)?",
+    opts: [
+      "เพราะ MySQL ไม่สามารถ ORDER BY คอลัมน์ VARCHAR ได้",
+      "เพราะถ้าเรียงตามอักษร GEN/LNG จะขึ้นก่อน INT แต่การเรียงตาม course.id ทำให้ INT ขึ้นก่อน ตามด้วย DSI, LNG, GEN",
+      "เพราะ course.code มีค่า NULL",
+      "เพื่อให้เรียงจากวิชาปี 4 ลงมาปี 1"
+    ],
+    ans: 1,
+    exp: "Class 2–3: ตามตัวอักษร G และ L มาก่อน I ทำให้ GEN/LNG ขึ้นก่อน INT อาจารย์จึงให้เรียงตาม course.id เพื่อให้กลุ่มวิชา INT แสดงก่อนตามด้วย DSI, LNG, GEN"
+  },
+  {
+    q: "20. ทำไมตาราง courses จึงใช้ Composite Unique (code, title) แทนที่จะตั้ง Unique แค่ code ตัวเดียว (Class 2–3)?",
+    opts: [
+      "เพราะวิชา Selected Topics (เช่น INT403, INT521, INT540) ใช้รหัสวิชาซ้ำกันได้แต่ชื่อวิชาต่างกัน",
+      "เพราะ Prisma ไม่รองรับ Single-column Unique",
+      "เพราะ 1 วิชาเปิดได้หลาย section",
+      "เพื่อใช้เป็น Foreign Key ไปยังตาราง selections"
+    ],
+    ans: 0,
+    exp: "Class 2–3: วิชา Selected Topics อย่าง INT403 / INT521 / INT540 ใช้รหัสซ้ำกันแต่คนละหัวข้อ (title ต่างกัน) จึงต้องใช้ Composite Unique (code, title)"
+  },
+  {
+    q: "21. เหตุผลด้าน Security และ Performance ของลำดับ Error (401 → 403 → 400 → 404 → 409) ใน Class 4 คือข้อใด?",
+    opts: [
+      "เช็ก 404 ก่อน 400 เพื่อให้รู้เร็วว่ามีข้อมูลไหม",
+      "401/403 ก่อน 400/404 เพื่อ Security (กันคนไม่มี token มายิงสุ่มเดาโครงสร้าง/ข้อมูล) และ 400 ก่อน 404 เพื่อ Performance (เช็ก format ก่อนไม่ต้อง query DB)",
+      "400 ต้องรีบคืน error แรกที่เจอทันทีโดยไม่ต้องเช็กฟิลด์อื่น",
+      "ลำดับไม่สำคัญ ส่งอะไรก่อนก็ได้"
+    ],
+    ans: 1,
+    exp: "Class 4: 401/403 ก่อน 400/404 เพื่อ Security และ 400 ก่อน 404 เพื่อ Performance (ไม่ต้องเปิด DB ถ้า format ผิด) นอกจากนี้ 400 ต้องรวบรวมทุกฟิลด์ที่ผิด (Path+Query+Body) ส่งกลับในครั้งเดียว"
+  },
+  {
+    q: "22. ใน PBI 13 สิทธิ์ Owner ของอาจารย์ในการ Cancel/Restore คาบเรียน ถูกกำหนดในระดับใด (Class 5)?",
+    opts: [
+      "ระดับ Course — อาจารย์ที่สอนวิชานั้นยกเลิกคาบของเพื่อนร่วมวิชาได้ทุกคาบ",
+      "ระดับ Section — อาจารย์ใน Section เดียวกันยกเลิกคาบ Lecture/Lab ของกันและกันได้",
+      "ระดับ Schedule — ยกเลิกได้เฉพาะ Schedule ที่ตัวเองสอน (เช่น INT182 สอน Schedule เดียวกันยกเลิกได้ทั้งคู่ แต่ INT130 คนละ Schedule ยกเลิกของอีกคนไม่ได้)",
+      "อาจารย์ทุกคนยกเลิกคาบของใครก็ได้"
+    ],
+    ans: 2,
+    exp: "Class 5: ตรวจสิทธิ์ Owner ระดับ Schedule! ตัวอย่างอาจารย์ยกมาคือ INT182 (2 คนสอน Schedule เดียวกัน → Owner ทั้งคู่) vs INT130 (อ.มนตรี Lecture, อ.โอฬาร Lab A, อ.สยาม Lab B → คนละ Schedule ยกเลิกของกันไม่ได้)"
+  },
+  {
+    q: "23. ใน PBI 14 ทำไมจึงแยกตาราง makeups ออกจาก sessions และจะเกิดอะไรขึ้นถ้าพยายาม Restore Session ที่มี Make-up ผูกอยู่ (Class 5)?",
+    opts: [
+      "แยกเพื่อไม่ให้ Test/API เก่าของ PBI 12 พัง (Frontend เป็นคน merge+sort เอง); และถ้ามี Scheduled Make-up ผูกอยู่ จะ Restore ไม่ได้ (409 HAS_MAKEUP) ต้อง Cancel Make-up ก่อน",
+      "แยกเพื่อเก็บเฉพาะ Extra Class เท่านั้น; และ Restore Session ได้เลยโดยระบบจะลบ Make-up ให้อัตโนมัติ",
+      "แยกเพื่อให้ Backend merge ส่งเป็น array เดียวกันใน sessions; และ Restore ได้ตลอดเวลา",
+      "ไม่จำเป็นต้องแยก เก็บใน sessions รวมกันได้เลย"
+    ],
+    ans: 0,
+    exp: "Class 5: แยกตาราง makeups เพื่อให้ PBI 12 ไม่พังและให้ Frontend merge+sort เอง · กฎ HAS_MAKEUP: ห้าม Restore session ถ้ายังมี Scheduled make-up ผูกอยู่ (409) ต้องไป Cancel make-up (ซึ่งเป็น Final Restore ไม่ได้) ก่อน"
+  },
+  {
+    q: "24. ในการสอบ Lab ปฏิบัติ (Class 5) และการใช้งาน X-Today ใน Backend ข้อใดกล่าวถูกต้อง?",
+    opts: [
+      "สอบ Lab เป็น Open-book ใช้เครื่องส่วนตัว และใน Production ต้องเปิดรับ Header X-Today เสมอ",
+      "สอบ Lab เป็น Closed-book บน VM ส่วนตัว (clone repo ทีมหลัง Code Freeze) ต้อง deploy เองให้ Playwright ตรวจ; และใน Production Backend ต้องมองข้าม Header X-Today เด็ดขาด",
+      "สอบ Lab ไม่ต้อง deploy เพราะอาจารย์อ่านโค้ดให้คะแนนด้วยตาเปล่า",
+      "เมื่อส่ง X-Today มาใน dev ให้ปล่อย MySQL ใส่เวลาปัจจุบันใน created_at/updated_at ตามปกติ"
+    ],
+    ans: 1,
+    exp: "Class 5: สอบ Lab เป็น Closed-book บน VM ส่วนตัวที่ clone repo ทีมหลัง Code Freeze ต้อง deploy/start container เองเพื่อให้ Automated Test ตรวจ · ส่วน X-Today รับเฉพาะโหมด dev (และให้ Server Logic เขียนเวลาจำลองลง created_at/updated_at แทน DB) ส่วน prod ต้อง ignore เด็ดขาด!"
+  }
+];
+
+let score = 0;
+let answered = 0;
+
+function renderQuiz() {
+  score = 0;
+  answered = 0;
+  updateScore();
+  const container = document.getElementById('quiz-container');
+  container.replaceChildren();
+  QUESTIONS.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'q-card';
+    const title = document.createElement('div');
+    title.className = 'q-title';
+    title.textContent = item.q;
+    const opts = document.createElement('div');
+    opts.className = 'q-opts';
+    const explain = document.createElement('div');
+    explain.className = 'q-explain';
+    explain.innerHTML = `<strong>เฉลย:</strong> ${item.exp}`;
+
+    item.opts.forEach((optText, oIdx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'q-opt';
+      btn.textContent = optText;
+      btn.addEventListener('click', () => {
+        const allBtns = opts.querySelectorAll('button');
+        allBtns.forEach((b, bIdx) => {
+          b.disabled = true;
+          if (bIdx === item.ans) b.classList.add('correct');
+        });
+        if (oIdx === item.ans) score++;
+        else btn.classList.add('wrong');
+        answered++;
+        explain.classList.add('show');
+        updateScore();
+      });
+      opts.appendChild(btn);
+    });
+
+    card.append(title, opts, explain);
+    container.appendChild(card);
+  });
+}
+
+function updateScore() {
+  document.getElementById('quiz-score').textContent =
+    `คะแนน: ${score} / ${QUESTIONS.length} (ตอบแล้ว ${answered} ข้อ)`;
+}
+
+document.getElementById('quiz-reset').addEventListener('click', renderQuiz);
+renderQuiz();
+
+// Theme toggle
+const root = document.documentElement;
+const themeBtn = document.getElementById('theme-toggle');
+function applyTheme(t) {
+  root.setAttribute('data-theme', t);
+  localStorage.setItem('int504-exam-theme', t);
+  themeBtn.textContent = t === 'dark' ? '☀️ Light' : '🌙 Dark';
+}
+const savedTheme = localStorage.getItem('int504-exam-theme')
+  || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+applyTheme(savedTheme);
+themeBtn.addEventListener('click', () => {
+  applyTheme(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+// Scroll spy
+const links = [...document.querySelectorAll('#toc a')];
+const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (e.isIntersecting) {
+      links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
+    }
+  }
+}, { rootMargin: '-20% 0px -65% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
