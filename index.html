@@ -830,14 +830,35 @@
         </div>
 
         <div class="callout callout-lecture">
-          <strong class="lec-tag">สิ่งที่ต้องทำได้เองในห้องสอบ Lab (จากคลิป Class 4–5):</strong>
+          <strong class="lec-tag">ประกาศกติกาสอบปฏิบัติอย่างเป็นทางการ (Restricted Mode + Code Freeze 9 ธ.ค. 2569):</strong>
           <ul>
-            <li><strong>สภาพแวดล้อมห้องสอบ</strong>: Closed-book · อาจารย์ Clone Repo ของทีมเรา (commit ที่ Code Freeze) ลง <strong>VM ส่วนตัวของแต่ละคน</strong> · ตรวจให้คะแนนด้วยการรัน <strong>Automated Test (Playwright)</strong> รายบุคคล</li>
-            <li><strong>ห้ามตกม้าตายเรื่อง Deploy!</strong>: ต้องสั่งรันและแก้ปัญหา Docker เองเป็น (<code>docker compose up -d --build</code>, <code>docker ps</code>, <code>docker logs</code>, <code>npx prisma migrate deploy</code>) — อาจารย์เตือนชัดว่าคนที่เขียนโค้ดแล้วโยนให้เพื่อน deploy ตลอดจะพังในห้องสอบ!</li>
-            <li><strong>ใช้ Playwright เทสเฉพาะจุดให้เร็ว</strong>: ใช้ <code>--grep</code> หรือ <code>--project=api</code> / <code>--project=ui</code> เช็กจุดที่เพิ่งแก้ แทนที่จะรอเทสทั้งชุด</li>
-            <li><strong>อาจารย์พยายามแยกคะแนนบางส่วน FE/BE</strong>: แต่ถ้าทำได้ทั้งคู่และ deploy ขึ้นจะได้เปรียบมาก (DB ถ้ามีจะเล็กน้อย)</li>
+            <li><strong>ดึงโค้ดจาก <code>main</code> branch เท่านั้น</strong>: ระบบดึง commit ล่าสุดที่ <strong>ไม่เกินวันพุธที่ 9 ธ.ค. 2569</strong> ลง <strong>VM สอบที่สร้างใหม่รายบุคคล</strong> · ตรวจให้คะแนนด้วย <strong>Playwright Automated Test</strong></li>
+            <li><strong>Restricted Mode</strong>: อาจารย์เปิดให้เข้าถึงเฉพาะ <strong>สไลด์วิชา INT151 และ INT161</strong> บนเว็บที่กำหนด ห้ามเข้าเว็บอื่น/ห้ามใช้ AI</li>
+            <li><strong>ห้ามมีไฟล์/ข้อมูลที่ไม่เกี่ยวกับโค้ดใน repo</strong> (หากตรวจพบถือเป็นการทุจริต!) — ใส่ comment สั้นๆ ตามแนวทาง comment ที่ดีได้เท่านั้น</li>
+            <li><strong>VM สอบใหม่ + <code>BASE PATH</code> ใหม่</strong>: ต้องเตรียม <code>.env.example</code> / <code>config.example</code> และรองรับ <strong><code>BASE PATH</code> ที่ข้อสอบกำหนด</strong> (แนะนำซ้อม deploy บน VM วิชา INT134 ก่อนสอบจริง!)</li>
           </ul>
         </div>
+
+        <h3>0. สูตร 5 นาทีแรกในห้องสอบ (Deploy บน VM สอบใหม่ + เปลี่ยน <code>BASE PATH</code>)</h3>
+        <div class="callout callout-warn">
+          <strong>4 จุดใน Repo ทีมเราที่ต้องเช็ก/แก้ทันทีเมื่อข้อสอบให้ <code>BASE PATH</code> ใหม่ (เช่น <code>/exam26/080</code>):</strong>
+          <ol>
+            <li><strong>สร้างไฟล์ <code>.env</code> ที่ root</strong>: ใส่ <code>TEAM_CODE=&lt;ค่าที่โจทย์กำหนด&gt;</code> และ <code>MYSQL_ROOT_PASSWORD=rootpass</code></li>
+            <li><strong><code>proxy/default.conf</code></strong> (บรรทัด 10–11, 29–30): ของเดิมดัก <code>^/intproj26/[^/]+/...</code> &rarr; แก้ให้ตรง <code>BASE PATH</code> ของข้อสอบ!</li>
+            <li><strong><code>frontend/main.js</code></strong> (บรรทัด 37) &amp; <strong><code>frontend/my-schedule.js</code></strong> (บรรทัด 133): ของเดิมใช้ <code>match(/^\/intproj26\/[^/]+(?=\/|$)/)</code> &rarr; แก้ให้ตรง <code>BASE PATH</code> (หรือใช้ <code>window.location.pathname.replace(/\/[^/]*$/, '')</code>) ไม่งั้น API จะยิงผิด path เป็น <code>404</code>!</li>
+            <li><strong><code>frontend/scripts/config.js</code></strong> (<code>clientId</code>) &amp; <strong><code>backend/index.js</code></strong> (บรรทัด 174: <code>team</code> ใน <code>/api/v1/health</code>): แก้ให้ตรงกับ <code>TEAM_CODE</code> / <code>clientId</code> ที่ข้อสอบกำหนด (ถ้าเปลี่ยน)</li>
+          </ol>
+        </div>
+        <pre><code># 3 คำสั่ง Deploy &amp; เช็กชีพจรในห้องสอบ:
+docker compose up -d --build
+docker compose ps                                      # ต้อง Up ครบ 4 ตัว: proxy, frontend, backend, database
+curl -sk https://localhost/&lt;BASE_PATH&gt;/api/v1/health   # ต้องได้ HTTP 200 JSON!
+
+# ทริคเซฟเวลาตอนแก้โค้ดในห้องสอบ:
+docker compose up -d --build frontend                  # แก้เฉพาะหน้าเว็บ (เสร็จใน 2 วิ!)
+docker compose up -d --build backend                   # แก้เฉพาะ API
+docker compose restart proxy                           # แก้ proxy/default.conf
+docker compose down -v &amp;&amp; docker compose up -d --build # ล้าง DB ใหม่เมื่อแก้ migration/seed</code></pre>
 
         <h3>1. สูตร 4 ขั้นตอนเมื่อได้โจทย์แก้ Requirement ในห้องสอบ</h3>
         <div class="flow-row">
@@ -850,25 +871,57 @@
           <div class="flow-step">4. เช็ก 4 กับดัก<br><small>TR-06 / TR-08 / Order / UI</small></div>
         </div>
 
-        <h3>2. แผนที่ไฟล์โปรเจกต์ <code>itb-csv</code> (หาไฟล์ให้เจอใน 10 วินาที)</h3>
+        <h3>2. แผนที่โค้ดจริงของทีมเราทั้ง 3 Layer (หาไฟล์เจอใน 10 วินาที!)</h3>
+        <div class="grid-2">
+          <div class="mini-box">
+            <strong>Layer 1: Database — 13 Models ใน <code>backend/prisma/schema.prisma</code></strong>
+            &bull; <strong>หลักสูตร</strong>: <code>Course</code>, <code>CourseSchedule</code>, <code>Lecturer</code>, <code>ScheduleLecturer</code><br>
+            &bull; <strong>ตั้งค่า &amp; นศ.</strong>: <code>AcademicSetting</code>, <code>StudentGroupRange</code>, <code>Selection</code><br>
+            &bull; <strong>ปฏิทิน &amp; คาบ</strong>: <code>AcademicWeek</code>, <code>Holiday</code>, <code>ExamPeriod</code>, <code>Session</code><br>
+            &bull; <strong>Sprint 4</strong>: <code>SessionCancellation</code>, <code>MakeupSession</code><br>
+            <em>ทุกครั้งที่แก้ schema &rarr; เพิ่ม migration SQL ใน <code>backend/prisma/migrations/</code> + เช็ก <code>seed.js</code></em>
+          </div>
+          <div class="mini-box">
+            <strong>Layer 3: Frontend — 2 หน้าหลัก + 2 โมดูล</strong>
+            &bull; <strong>หน้า Guest (ตารางรวม + ปุ่มปี 1–4)</strong>: <code>frontend/index.html</code> + <code>frontend/main.js</code><br>
+            &bull; <strong>หน้า My Schedule (Courses / Weekly / Holidays / Cancel)</strong>: <code>frontend/my-schedule.html</code> + <code>frontend/my-schedule.js</code><br>
+            &bull; <strong>Make-up &amp; Clash Dialogs</strong>: <code>frontend/scripts/makeups.js</code><br>
+            &bull; <strong>Keycloak Login / <code>authFetch</code> / <code>updateToken(30)</code></strong>: <code>frontend/scripts/auth.js</code> + <code>config.js</code>
+          </div>
+        </div>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>ถ้าโจทย์สั่งแก้เรื่อง...</th><th>ไฟล์ที่ต้องเปิด</th></tr></thead>
+            <thead><tr><th>Layer 2: Backend (21 Routes) — ถ้าโจทย์สั่งแก้เรื่อง...</th><th>ไฟล์ที่ต้องเปิดทันที</th></tr></thead>
             <tbody>
               <tr><td>ตาราง / คอลัมน์ใหม่ / Seed data</td><td><code>backend/prisma/schema.prisma</code>, <code>backend/prisma/migrations/.../migration.sql</code>, <code>backend/prisma/seed.js</code></td></tr>
-              <tr><td>Auth / ตรวจ Token / Role / 401 / 403</td><td><code>backend/middleware/auth.js</code>, <code>frontend/scripts/auth.js</code></td></tr>
-              <tr><td>Validation / RFC 9457 / 400</td><td><code>backend/middleware/validation.js</code></td></tr>
-              <tr><td>Guest Schedules / Student Profile / Selections / PBI 11 Clash</td><td><code>backend/index.js</code></td></tr>
-              <tr><td>Semester / Weekly Timetable API</td><td><code>backend/routes/timetable.js</code>, <code>backend/lib/calendar.js</code>, <code>backend/lib/session-format.js</code></td></tr>
-              <tr><td>Cancel / Restore / Holiday Sessions (PBI 13)</td><td><code>backend/routes/cancellations.js</code>, <code>backend/lib/cancellations.js</code>, <code>backend/lib/cancellation-store.js</code></td></tr>
-              <tr><td>Make-up / Extra Class (PBI 14–15)</td><td><code>backend/routes/makeups.js</code>, <code>backend/lib/makeups.js</code>, <code>backend/lib/makeup-store.js</code></td></tr>
-              <tr><td>หน้า Guest (Home + Year buttons)</td><td><code>frontend/index.html</code>, <code>frontend/main.js</code>, <code>frontend/style.css</code></td></tr>
-              <tr><td>หน้า My Schedule (Courses / Timetable / Holidays)</td><td><code>frontend/my-schedule.html</code>, <code>frontend/my-schedule.js</code>, <code>frontend/scripts/makeups.js</code></td></tr>
+              <tr><td>Auth / ตรวจ JWT (<code>401</code>) / Role &amp; Ownership (<code>403</code>)</td><td><code>backend/middleware/auth.js</code>, <code>frontend/scripts/auth.js</code></td></tr>
+              <tr><td>Validation (<code>400</code>) &amp; RFC 9457 <code>sendProblem</code></td><td><code>backend/middleware/validation.js</code></td></tr>
+              <tr><td><code>/health</code>, Guest <code>/schedules</code>, <code>/students/:id</code>, <code>/year-levels/:n/schedules</code>, <code>/lecturers/:u/schedules</code>, <strong>Selections (PBI 5–7, 11 Clash)</strong></td><td><code>backend/index.js</code></td></tr>
+              <tr><td><code>GET /semester</code> &amp; Weekly <code>/sessions</code> (PBI 12)</td><td><code>backend/routes/timetable.js</code>, <code>backend/lib/calendar.js</code>, <code>backend/lib/session-format.js</code></td></tr>
+              <tr><td>Cancel / Restore / Holiday Batch (PBI 13)</td><td><code>backend/routes/cancellations.js</code> &rarr; <code>backend/lib/cancellations.js</code> (กฎ) + <code>backend/lib/cancellation-store.js</code> (SQL)</td></tr>
+              <tr><td>Make-up / Extra Class &amp; Clash (PBI 14–15)</td><td><code>backend/routes/makeups.js</code> &rarr; <code>backend/lib/makeups.js</code> (กฎ) + <code>backend/lib/makeup-store.js</code> (SQL + Clash)</td></tr>
             </tbody>
           </table>
         </div>
 
-        <h3>3. ฝึกคิดกับโจทย์จำลอง Change Request (คลิกเพื่อดูแนวทางแก้)</h3>
+        <h3>3. ฝึกคิดกับโจทย์จำลอง Change Request + Warm-up Lab (คลิกเพื่อดูเฉลย)</h3>
+        <details>
+          <summary>Warm-up Lab 1: Deploy บน VM สอบด้วย <code>BASE PATH = /exam26/080</code> แล้ว 4 Containers Up ครบ แต่เปิดหน้าเว็บได้ API <code>404</code> — ต้องแก้ไฟล์ไหนบ้าง?</summary>
+          <ul>
+            <li><strong>1) <code>proxy/default.conf</code></strong>: แก้ regex <code>^/intproj26/[^/]+/...</code> ให้รองรับ <code>/exam26/080/...</code> แล้วรัน <code>docker compose restart proxy</code></li>
+            <li><strong>2) <code>frontend/main.js</code> (บรรทัด 37) และ <code>frontend/my-schedule.js</code> (บรรทัด 133)</strong>: แก้ <code>match(/^\/intproj26\/[^/]+(?=\/|$)/)</code> ให้รองรับ <code>/exam26/080</code> (หรือคำนวณจาก <code>window.location.pathname</code> แบบไม่ hardcode) แล้วรัน <code>docker compose up -d --build frontend</code></li>
+            <li><strong>3) เช็กเพิ่มเติม</strong>: ถ้าข้อสอบเปลี่ยน <code>TEAM_CODE</code> ด้วย ให้เช็ก <code>.env</code> + <code>frontend/scripts/config.js</code> + <code>backend/index.js</code> (<code>/api/v1/health</code>)</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Warm-up Lab 2 (หาไฟล์ใน 10 วิ): เพิ่มกฎห้ามนักศึกษาเลือกวิชาเกิน 3 วิชา (เกินคืน <code>409 max-selections</code> + ขึ้น Message Dialog) — เปิดไฟล์ไหนบ้าง?</summary>
+          <ul>
+            <li><strong>ไม่ต้องแก้ DB</strong> (นับจากจำนวนแถวในตาราง <code>selections</code> เดิมได้เลย)</li>
+            <li><strong>Backend</strong>: เปิด <code>backend/index.js</code> ตรง route <code>POST /api/v1/students/:studentId/selections</code> เช็กหลัง <code>already-selected</code> ถ้าจำนวนเกิน 3 ให้คืน <code>sendProblem(res, 409, 'max-selections', ...)</code></li>
+            <li><strong>Frontend</strong>: เปิด <code>frontend/my-schedule.js</code> ตรงตัวจัดการปุ่ม <code>Select</code> ดักสถานะ <code>409</code> แยกด้วย <code>problem.type</code> แล้วเปิด Message Dialog โดยไม่ reload และไม่ refetch</li>
+          </ul>
+        </details>
         <details>
           <summary>โจทย์จำลอง Level 1: เพิ่มกฎ "นักศึกษาเลือกวิชาใน Courses to Choose ได้สูงสุด 5 วิชา (เกินคืน 409 max-selections)"</summary>
           <ul>
